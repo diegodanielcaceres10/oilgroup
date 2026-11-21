@@ -439,7 +439,7 @@ export class BuyComponent implements OnInit {
         }
     }
 
-    addArticleDialogForm(data: any) {
+    addArticleDialogForm(data: ArticleRow) {
         try {
             this.dialogs.push({
                 type: "form",
@@ -622,7 +622,7 @@ export class BuyComponent implements OnInit {
         }
     }
 
-    removeArticle(data: any) {
+    removeArticle(data: { subtotal: number }) {
         try {
             this.buy.articles.splice(this.buy.articles.indexOf(data), 1)
             this.buy.total -= data.subtotal
@@ -648,7 +648,7 @@ export class BuyComponent implements OnInit {
         }
     }
 
-    removeDetail(data: any) {
+    removeDetail(data: { subtotal: number }) {
         try {
             this.buy.details.splice(this.buy.details.indexOf(data), 1)
             this.buy.total -= data.subtotal

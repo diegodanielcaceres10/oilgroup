@@ -50,7 +50,7 @@ export interface BuyConcept {
     subtotal: number
 }
 
-/** Body of buy/create. When `payment.status` is set the backend also registers the payment. */
+/** Body of buy/create. When `payment.status` is set the backend also registers the payment; an empty amount is sent as false. */
 export interface BuyCreate {
     provider: { id: number }
     total: number
@@ -60,7 +60,7 @@ export interface BuyCreate {
     details: BuyConcept[]
     payment: {
         status: boolean
-        import: number
+        import: number | false
         method: string
         ticket: string
     }
