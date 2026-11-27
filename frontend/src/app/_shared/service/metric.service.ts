@@ -1,5 +1,7 @@
 import { Injectable } from '@angular/core';
 import { ApiService } from '../api/api.service';
+import { ApiResponse } from '../models/api';
+import { Metric, MetricExtend } from '../models/metric';
 
 import { lastValueFrom } from 'rxjs';
 @Injectable({
@@ -14,9 +16,9 @@ export class MetricService {
     /**
      * getAll
      */
-    public async getAll(data: any) {
+    public async getAll(data: { user?: string }): Promise<ApiResponse<Metric>> {
         return new Promise((resolve, reject) => {
-            lastValueFrom(this.api.post("metric/getAll/", data)).then((data: any) => {
+            lastValueFrom(this.api.post<ApiResponse<Metric>>("metric/getAll/", data)).then((data) => {
                 resolve(data)
             }).catch((error) => {
                 reject(error)
@@ -27,9 +29,9 @@ export class MetricService {
     /**
      * getAllExtend
      */
-    public async getAllExtend() {
+    public async getAllExtend(): Promise<ApiResponse<MetricExtend>> {
         return new Promise((resolve, reject) => {
-            lastValueFrom(this.api.post("metric/getAllExtend/")).then((data: any) => {
+            lastValueFrom(this.api.post<ApiResponse<MetricExtend>>("metric/getAllExtend/")).then((data) => {
                 resolve(data)
             }).catch((error) => {
                 reject(error)

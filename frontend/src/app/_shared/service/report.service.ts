@@ -1,5 +1,8 @@
 import { Injectable, Output, EventEmitter } from '@angular/core';
 import { ApiService } from '../api/api.service';
+import { ApiResponse } from '../models/api';
+import { ApiFilter } from '../models/filter';
+import { ReportActivity, ReportPayment } from '../models/report';
 
 import { lastValueFrom } from 'rxjs';
 @Injectable({
@@ -17,9 +20,9 @@ export class ReportService {
     /**
      * getPayments
      */
-    public async getPayments(data: any) {
+    public async getPayments(data: { filter?: ApiFilter[] }): Promise<ApiResponse<ReportPayment[]>> {
         return new Promise((resolve, reject) => {
-            lastValueFrom(this.api.post("report/getPayments/", data)).then((data: any) => {
+            lastValueFrom(this.api.post<ApiResponse<ReportPayment[]>>("report/getPayments/", data)).then((data) => {
                 resolve(data)
             }).catch((error) => {
                 reject(error)
@@ -30,9 +33,9 @@ export class ReportService {
     /**
      * getActivity
      */
-    public async getActivity(data: any) {
+    public async getActivity(data: { filter?: ApiFilter[] }): Promise<ApiResponse<ReportActivity[]>> {
         return new Promise((resolve, reject) => {
-            lastValueFrom(this.api.post("report/getActivity/", data)).then((data: any) => {
+            lastValueFrom(this.api.post<ApiResponse<ReportActivity[]>>("report/getActivity/", data)).then((data) => {
                 resolve(data)
             }).catch((error) => {
                 reject(error)
@@ -108,7 +111,7 @@ export class ReportService {
     /**
      * exportPayments
      */
-    public async exportPayments(data: any) {
+    public async exportPayments(data: { filter?: ApiFilter[] }) {
         return this.api.download("report/exportPayments/", data).subscribe({
             next: data => {
                 this.progressPayments.emit(data)
@@ -122,7 +125,7 @@ export class ReportService {
     /**
      * exportActivities
      */
-    public async exportActivities(data: any) {
+    public async exportActivities(data: { filter?: ApiFilter[] }) {
         return this.api.download("report/exportActivities/", data).subscribe({
             next: data => {
                 this.progressActivities.emit(data)
