@@ -11,6 +11,7 @@ import * as am4charts from "@amcharts/amcharts4/charts";
 import am4themes_animated from "@amcharts/amcharts4/themes/animated";
 import am4themes_dataviz from "@amcharts/amcharts4/themes/dataviz";
 
+import { Metric, MetricExtend, MetricTotal, MetricTypeTotal } from '../../_shared/models/metric';
 import { Session } from '../../_shared/models/session';
 @Component({
     selector: 'app-home',
@@ -20,8 +21,8 @@ import { Session } from '../../_shared/models/session';
 })
 export class HomeComponent implements OnInit {
 
-    charts: any = {}
-    metrics: any = {}
+    charts: Partial<Metric> = {}
+    metrics: Partial<MetricExtend> = {}
     access = {} as Session
 
     constructor(
@@ -53,7 +54,7 @@ export class HomeComponent implements OnInit {
     async getData() {
         try {
             const user = ["Super Administrador"].indexOf(this.access.role) == -1 ? this.access.username : ""
-            await this.MetricService.getAll({ user: user }).then((res: any) => {
+            await this.MetricService.getAll({ user: user }).then((res) => {
                 if (res.status == "success") {
                     this.charts = res.data
                 } else {
@@ -67,7 +68,7 @@ export class HomeComponent implements OnInit {
                 this.LoadService.change(false)
             })
             if (["Super Administrador", "Administrador"].indexOf(this.access.role) > -1) {
-                await this.MetricService.getAllExtend().then((res: any) => {
+                await this.MetricService.getAllExtend().then((res) => {
                     if (res.status == "success") {
                         this.metrics = res.data
                     } else {
@@ -99,7 +100,7 @@ export class HomeComponent implements OnInit {
         }
     }
 
-    pieChart(data: any, id: any) {
+    pieChart(data: MetricTypeTotal[], id: string) {
         try {
             am4core.useTheme(am4themes_dataviz);
             am4core.useTheme(am4themes_animated);
@@ -132,7 +133,7 @@ export class HomeComponent implements OnInit {
         }
     }
 
-    lineChart(data: any, id: any) {
+    lineChart(data: MetricTotal[], id: string) {
         try {
             am4core.useTheme(am4themes_dataviz);
             am4core.useTheme(am4themes_animated);
