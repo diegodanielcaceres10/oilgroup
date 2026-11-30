@@ -8,6 +8,9 @@ import { Location } from '@angular/common';
 import moment from 'moment';
 import { HttpEventType } from '@angular/common/http';
 
+import { Subscription } from 'rxjs';
+import { Dialog, DialogResponse } from '../../_shared/models/dialog';
+import { Filter } from '../../_shared/models/filter';
 @Component({
     selector: 'app-report',
     templateUrl: './report.component.html',
@@ -25,9 +28,9 @@ export class ReportComponent implements OnInit, OnDestroy {
     page = 1
     pages = 1
     maxitems = 20
-    filters: any = []
-    dialogs: any = []
-    suscription: any
+    filters: Filter[] = []
+    dialogs: Dialog[] = []
+    suscription!: Subscription
 
     constructor(
         private ActivatedRoute: ActivatedRoute,
@@ -99,7 +102,7 @@ export class ReportComponent implements OnInit, OnDestroy {
             this.view = []
             this.page = 1
             this.pages = 0
-            this.ReportService.getPayments({ filter: this.filters }).then((res: any) => {
+            this.ReportService.getPayments({ filter: this.filters }).then((res) => {
                 if (res.status == "success") {
                     setTimeout(() => {
                         this.metrics = res.data
@@ -133,7 +136,7 @@ export class ReportComponent implements OnInit, OnDestroy {
             this.view = []
             this.page = 1
             this.pages = 0
-            this.ReportService.getActivity({ filter: this.filters }).then((res: any) => {
+            this.ReportService.getActivity({ filter: this.filters }).then((res) => {
                 if (res.status == "success") {
                     setTimeout(() => {
                         this.metrics = res.data
@@ -160,7 +163,7 @@ export class ReportComponent implements OnInit, OnDestroy {
         }
     }
 
-    changePage(value: any) {
+    changePage(value: number) {
         try {
             this.paging = true
             this.view = []
@@ -247,11 +250,11 @@ export class ReportComponent implements OnInit, OnDestroy {
     }
 
     // Define response dialog events
-    responseDialog(data: any) {
+    responseDialog(data?: DialogResponse) {
         try {
             if (data) {
                 if (data.event == "getAll") {
-                    this.filters.map((i: any) => {
+                    this.filters.map((i) => {
                         if (i.type == "select" && i.id) {
                             i.value = {}
                             i.value[i.nameValue] = data.values[i.id]
@@ -289,7 +292,7 @@ export class ReportComponent implements OnInit, OnDestroy {
             this.suscription = this.ReportService.progressPayments.subscribe({
                 next: (data: any) => {
                     if (data.body && data.status == 200 && data.type == HttpEventType.Response) {
-                        const blob: any = new Blob([data.body], { type: 'application/pdf' });
+                        const blob = new Blob([data.body], { type: 'application/pdf' });
                         const objectUrl = URL.createObjectURL(blob);
                         window.open(objectUrl, '_blank');
                         this.suscription.unsubscribe();
@@ -300,7 +303,7 @@ export class ReportComponent implements OnInit, OnDestroy {
                         this.dialogs.pop()
                     }
                 },
-                error: (e: any) => {
+                error: (e: unknown) => {
                     console.error("Error", e)
                     this.HeaderService.showError("Error en la conectividad")
                     this.dialogs.pop()
@@ -321,7 +324,7 @@ export class ReportComponent implements OnInit, OnDestroy {
             this.suscription = this.ReportService.progressActivities.subscribe({
                 next: (data: any) => {
                     if (data.body && data.status == 200 && data.type == HttpEventType.Response) {
-                        const blob: any = new Blob([data.body], { type: 'application/pdf' });
+                        const blob = new Blob([data.body], { type: 'application/pdf' });
                         const objectUrl = URL.createObjectURL(blob);
                         window.open(objectUrl, '_blank');
                         this.suscription.unsubscribe();
@@ -332,7 +335,7 @@ export class ReportComponent implements OnInit, OnDestroy {
                         this.dialogs.pop()
                     }
                 },
-                error: (e: any) => {
+                error: (e: unknown) => {
                     console.error("Error", e)
                     this.HeaderService.showError("Error en la conectividad")
                     this.dialogs.pop()
