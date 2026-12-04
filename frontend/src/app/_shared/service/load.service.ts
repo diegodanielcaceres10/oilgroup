@@ -5,9 +5,9 @@ import { Injectable, Output, EventEmitter } from '@angular/core';
 })
 export class LoadService {
 
-    @Output() changeStatus = new EventEmitter<any>()
+    @Output() changeStatus = new EventEmitter<boolean>()
 
-    change(data: any) {
+    change(data: boolean) {
         this.changeStatus.emit(data)
     }
 }

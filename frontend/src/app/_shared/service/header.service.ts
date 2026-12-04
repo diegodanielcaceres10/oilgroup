@@ -5,16 +5,16 @@ import { Injectable, Output, EventEmitter } from '@angular/core';
 })
 export class HeaderService {
 
-    @Output() showSuccessAlert = new EventEmitter<any>()
-    @Output() showErrorAlert = new EventEmitter<any>()
-    @Output() setBuyCart = new EventEmitter<any>()
-    @Output() setSaleCart = new EventEmitter<any>()
+    @Output() showSuccessAlert = new EventEmitter<string>()
+    @Output() showErrorAlert = new EventEmitter<string>()
+    @Output() setBuyCart = new EventEmitter<unknown>()
+    @Output() setSaleCart = new EventEmitter<unknown>()
 
-    showSuccess(data: any) {
+    showSuccess(data: string) {
         this.showSuccessAlert.emit(data)
     }
 
-    showError(data: any) {
+    showError(data: string) {
         this.showErrorAlert.emit(data)
     }
 }

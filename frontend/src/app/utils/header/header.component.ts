@@ -4,6 +4,7 @@ import { HeaderService } from 'src/app/_shared/service/header.service';
 import { trigger, style, animate, transition } from '@angular/animations';
 import moment from 'moment';
 
+import { Alert } from '../../_shared/models/alert';
 @Component({
     selector: 'app-header',
     templateUrl: './header.component.html',
@@ -23,8 +24,8 @@ import moment from 'moment';
 export class HeaderComponent implements OnInit {
 
     access: any = {}
-    alerts: any = []
-    alert: any = {}
+    alerts: Alert[] = []
+    alert: Partial<Alert> = {}
     show!: boolean
 
     constructor(
