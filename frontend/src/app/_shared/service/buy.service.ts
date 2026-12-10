@@ -40,19 +40,6 @@ export class BuyService {
     }
 
     /**
-     * billing
-     */
-    public async billing(data: any) {
-        return new Promise((resolve, reject) => {
-            lastValueFrom(this.api.post("buy/billing/", data)).then((data: any) => {
-                resolve(data)
-            }).catch((error) => {
-                reject(error)
-            })
-        })
-    }
-
-    /**
      * cancel
      */
     public async cancel(data: { buy: { id: number } }): Promise<ApiResponse> {
