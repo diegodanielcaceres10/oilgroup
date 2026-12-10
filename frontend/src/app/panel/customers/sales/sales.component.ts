@@ -8,6 +8,7 @@ import { LoadService } from '../../../_shared/service/load.service';
 import { Location } from '@angular/common';
 
 import { Session } from '../../../_shared/models/session';
+import { SaleFilter, SaleRow } from '../../../_shared/models/sale';
 @Component({
     selector: 'app-sales',
     templateUrl: './sales.component.html',
@@ -19,14 +20,14 @@ export class SalesComponent implements OnInit {
     access = {} as Session
     paging!: boolean
     path = ""
-    filter: any = {
+    filter: Record<string, string> = {
         "pendientes": "pending",
         "listas": "ready",
         "facturacion": "billing",
     }
-    filters: any = []
-    sales: any = []
-    salesView: any = []
+    filters: SaleFilter[] = []
+    sales: SaleRow[] = []
+    salesView: SaleRow[] = []
     page = 1
     pages = 1
     maxitems = 20
@@ -62,7 +63,7 @@ export class SalesComponent implements OnInit {
             if (["Super Administrador", "Administrador"].indexOf(this.access.role) == -1) {
                 filter.push({ name: "user", parent: "s", value: this.access.username })
             }
-            this.SaleService.getAll({ filter: filter }).then((res: any) => {
+            this.SaleService.getAll({ filter: filter }).then((res) => {
                 if (res.status == "success") {
                     setTimeout(() => {
                         this.sales = res.data
@@ -74,18 +75,18 @@ export class SalesComponent implements OnInit {
                     this.HeaderService.showError("Error al encontrar las metricas!")
                     this.LoadService.change(false)
                 }
-            }).catch((e) => {
+            }).catch((e: unknown) => {
                 console.error("Error", e)
                 this.HeaderService.showError("Error en la conectividad")
                 this.LoadService.change(false)
             })
-        } catch (e) {
+        } catch (e: unknown) {
             console.error("Error", e)
             this.LoadService.change(false)
         }
     }
 
-    changePage(value: any) {
+    changePage(value: number) {
         try {
             this.paging = true
             this.salesView = []
@@ -97,7 +98,7 @@ export class SalesComponent implements OnInit {
                 this.paging = false
                 this.salesView = list
             }, 100)
-        } catch (e) {
+        } catch (e: unknown) {
             console.error("Error", e)
             this.paging = false
             this.LoadService.change(false)

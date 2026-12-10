@@ -2,12 +2,14 @@ import { Injectable, EventEmitter } from '@angular/core';
 import { ApiService } from '../api/api.service';
 
 import { lastValueFrom } from 'rxjs';
+import { ApiResponse } from '../models/api';
+import { SaleDetail, SaleDraft, SaleFilter, SaleRow } from '../models/sale';
 @Injectable({
     providedIn: 'root'
 })
 export class SaleService {
 
-    progress = new EventEmitter<any>()
+    progress = new EventEmitter<unknown>()
 
     constructor(
         private api: ApiService,
@@ -16,9 +18,9 @@ export class SaleService {
     /**
      * getAll
      */
-    public async getAll(data: any) {
-        return new Promise((resolve, reject) => {
-            lastValueFrom(this.api.post("sale/getAll/", data)).then((data: any) => {
+    public async getAll(data: { filter: SaleFilter[] }): Promise<ApiResponse<SaleRow[]>> {
+        return new Promise<ApiResponse<SaleRow[]>>((resolve, reject) => {
+            lastValueFrom(this.api.post<ApiResponse<SaleRow[]>>("sale/getAll/", data)).then((data) => {
                 resolve(data)
             }).catch((error) => {
                 reject(error)
@@ -29,9 +31,9 @@ export class SaleService {
     /**
      * find
      */
-    public async find(data: any) {
-        return new Promise((resolve, reject) => {
-            lastValueFrom(this.api.post("sale/find/", data)).then((data: any) => {
+    public async find(data: { sale: { id: number } }): Promise<ApiResponse<SaleDetail>> {
+        return new Promise<ApiResponse<SaleDetail>>((resolve, reject) => {
+            lastValueFrom(this.api.post<ApiResponse<SaleDetail>>("sale/find/", data)).then((data) => {
                 resolve(data)
             }).catch((error) => {
                 reject(error)
@@ -42,9 +44,9 @@ export class SaleService {
     /**
      * create
      */
-    public async create(data: any) {
-        return new Promise((resolve, reject) => {
-            lastValueFrom(this.api.post("sale/create/", data)).then((data: any) => {
+    public async create(data: { sale: SaleDraft }): Promise<ApiResponse<number>> {
+        return new Promise<ApiResponse<number>>((resolve, reject) => {
+            lastValueFrom(this.api.post<ApiResponse<number>>("sale/create/", data)).then((data) => {
                 resolve(data)
             }).catch((error) => {
                 reject(error)
@@ -55,9 +57,9 @@ export class SaleService {
     /**
      * review
      */
-    public async review(data: any) {
-        return new Promise((resolve, reject) => {
-            lastValueFrom(this.api.post("sale/review/", data)).then((data: any) => {
+    public async review(data: { sale: SaleDraft }): Promise<ApiResponse> {
+        return new Promise<ApiResponse>((resolve, reject) => {
+            lastValueFrom(this.api.post<ApiResponse>("sale/review/", data)).then((data) => {
                 resolve(data)
             }).catch((error) => {
                 reject(error)
@@ -68,9 +70,9 @@ export class SaleService {
     /**
      * deliver
      */
-    public async deliver(data: any) {
-        return new Promise((resolve, reject) => {
-            lastValueFrom(this.api.post("sale/deliver/", data)).then((data: any) => {
+    public async deliver(data: { sale: SaleDraft }): Promise<ApiResponse> {
+        return new Promise<ApiResponse>((resolve, reject) => {
+            lastValueFrom(this.api.post<ApiResponse>("sale/deliver/", data)).then((data) => {
                 resolve(data)
             }).catch((error) => {
                 reject(error)
@@ -81,9 +83,9 @@ export class SaleService {
     /**
      * billing
      */
-    public async billing(data: any) {
-        return new Promise((resolve, reject) => {
-            lastValueFrom(this.api.post("sale/billing/", data)).then((data: any) => {
+    public async billing(data: { sale: { id: number, ticket: string } }): Promise<ApiResponse> {
+        return new Promise<ApiResponse>((resolve, reject) => {
+            lastValueFrom(this.api.post<ApiResponse>("sale/billing/", data)).then((data) => {
                 resolve(data)
             }).catch((error) => {
                 reject(error)
@@ -94,7 +96,7 @@ export class SaleService {
     /**
      * ticket
      */
-    public async ticket(data: any) {
+    public async ticket(data: { sale: SaleDraft }) {
         return this.api.download("sale/ticket/", data).subscribe({
             next: data => {
                 this.progress.emit(data)
@@ -108,9 +110,9 @@ export class SaleService {
     /**
      * cancel
      */
-    public async cancel(data: any) {
-        return new Promise((resolve, reject) => {
-            lastValueFrom(this.api.post("sale/cancel/", data)).then((data: any) => {
+    public async cancel(data: { sale: SaleDraft }): Promise<ApiResponse> {
+        return new Promise<ApiResponse>((resolve, reject) => {
+            lastValueFrom(this.api.post<ApiResponse>("sale/cancel/", data)).then((data) => {
                 resolve(data)
             }).catch((error) => {
                 reject(error)

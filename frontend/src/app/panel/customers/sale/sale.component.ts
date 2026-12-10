@@ -8,8 +8,13 @@ import { NavService } from '../../../_shared/service/nav.service';
 import { HeaderService } from '../../../_shared/service/header.service';
 import { LoadService } from '../../../_shared/service/load.service';
 import { Location } from '@angular/common';
+import { Subscription } from 'rxjs';
 
 import { Session } from '../../../_shared/models/session';
+import { PriceListRow } from '../../../_shared/models/article';
+import { Customer } from '../../../_shared/models/customer';
+import { DialogForm } from '../../../_shared/models/dialog';
+import { SaleDraft } from '../../../_shared/models/sale';
 @Component({
     selector: 'app-sale',
     templateUrl: './sale.component.html',
@@ -25,26 +30,25 @@ export class SaleComponent implements OnInit, OnDestroy {
     createMode!: boolean
     block!: boolean
     showCart!: boolean
-    sale: any = {
-        user: {},
-        customer: {},
+    sale: SaleDraft = {
+        customer: {} as Customer,
         items: [],
         articles: [],
         details: [],
         total: 0,
-        payment: {},
+        payment: { status: false, import: "", method: "", ticket: "" },
         status: "Pendiente",
     }
-    customers: any = []
-    articles: any = []
-    documents: any = ["Factura A", "Factura B"]
-    conditions: any = ["IVA Responsable Inscripto", "IVA Responsable no Inscripto", "IVA no Responsable", "IVA Sujeto Exento", "Consumidor Final", "Responsable Monotributo", "Otro"]
-    methods: any = ["Efectivo", "Transferencia", "Deposito", "Tarjeta de cŕedito", "Tarjeta de débito", "Cheque", "Otro"]
+    customers: Customer[] = []
+    articles: PriceListRow[] = []
+    documents: string[] = ["Factura A", "Factura B"]
+    conditions: string[] = ["IVA Responsable Inscripto", "IVA Responsable no Inscripto", "IVA no Responsable", "IVA Sujeto Exento", "Consumidor Final", "Responsable Monotributo", "Otro"]
+    methods: string[] = ["Efectivo", "Transferencia", "Deposito", "Tarjeta de cŕedito", "Tarjeta de débito", "Cheque", "Otro"]
     path = 0
     dialogs: any = []
-    form: any = {}
+    form: Partial<DialogForm> = {}
     steps: any = []
-    suscription: any
+    suscription!: Subscription
 
     constructor(
         private ActivatedRoute: ActivatedRoute,
@@ -87,17 +91,22 @@ export class SaleComponent implements OnInit, OnDestroy {
         }
     }
 
-    find(id: any) {
+    find(id: number) {
         try {
             this.LoadService.change(true)
-            this.SaleService.find({ sale: { id: id } }).then((res: any) => {
+            this.SaleService.find({ sale: { id: id } }).then((res) => {
                 if (res.status == "success") {
-                    this.sale = res.data
-                    this.sale.total = this.sale.total ? this.sale.total.toFixed(2) : "0.00"
+                    this.sale = {
+                        ...res.data,
+                        articles: [],
+                        details: [],
+                        payment: { status: false, import: "", method: "", ticket: "" },
+                    }
+                    this.sale.total = this.sale.total ? (this.sale.total as number).toFixed(2) : "0.00"
                     if (this.sale.status == "Pendiente") {
-                        this.sale.articles = this.sale.items.filter((i: any) => i.article)
-                        this.sale.details = this.sale.items.filter((i: any) => !i.article)
-                        this.ArticleService.getPrices().then((res: any) => {
+                        this.sale.articles = this.sale.items.filter((i) => i.article) as unknown as SaleDraft['articles']
+                        this.sale.details = this.sale.items.filter((i) => !i.article) as unknown as SaleDraft['details']
+                        this.ArticleService.getPrices().then((res) => {
                             if (res.status == "success") {
                                 this.articles = res.data
                                 this.form =
@@ -156,7 +165,7 @@ export class SaleComponent implements OnInit, OnDestroy {
                     this.sale = sale
                 }
             }
-            await this.ArticleService.getPrices().then((res: any) => {
+            await this.ArticleService.getPrices().then((res) => {
                 if (res.status == "success") {
                     this.articles = res.data
                 } else {
@@ -173,11 +182,11 @@ export class SaleComponent implements OnInit, OnDestroy {
             if (["Super Administrador", "Administrador"].indexOf(this.access.role) == -1) {
                 filter.push({ name: "user", parent: null, value: this.access.username })
             }
-            await this.CustomerService.getAll({ filter: filter }).then((res: any) => {
+            await this.CustomerService.getAll({ filter: filter }).then((res) => {
                 if (res.status == "success") {
                     this.customers = res.data
                     if (this.sale.customer && this.sale.customer.id > 0) {
-                        this.sale.customer = this.customers.find((i: any) => i.id == this.sale.customer.id)
+                        this.sale.customer = this.customers.find((i) => i.id == this.sale.customer.id) as Customer
                     }
                 } else {
                     console.error("Response:", res.status)
@@ -443,7 +452,7 @@ export class SaleComponent implements OnInit, OnDestroy {
         try {
             const item = data
             this.steps[0].groups[0].fields[0].value = item.status
-            this.steps[0].groups[0].fields[1].value = this.customers.find((i: any) => i.id == item.customer)
+            this.steps[0].groups[0].fields[1].value = this.customers.find((i) => i.id == item.customer)
             this.steps[0].groups[0].fields[2].value = item.billing
             this.steps[0].groups[0].fields[3].value = item.document
             this.steps[0].groups[0].fields[4].value = item.description
@@ -478,7 +487,7 @@ export class SaleComponent implements OnInit, OnDestroy {
 
     setStock() {
         try {
-            const item = this.sale.articles.find((i: any) => !i.review)
+            const item = this.sale.articles.find((i) => !i.review)
             if (this.sale.status != "Pendiente" && item) {
                 this.error = "Debe confirmar la revisión de todos los articulos"
             } else {
@@ -753,7 +762,7 @@ export class SaleComponent implements OnInit, OnDestroy {
                 message: "Todos los articulos con precio definido",
                 item: data,
                 list: {
-                    data: this.articles.filter((i: any) => i.id != article.id && i.stock > 0 && i.measure == "Unidad"),
+                    data: this.articles.filter((i) => i.id != article.id && i.stock > 0 && i.measure == "Unidad"),
                     columns: [
                         {
                             type: "full",
@@ -936,7 +945,7 @@ export class SaleComponent implements OnInit, OnDestroy {
 
     reviewSaleDialogConfirm() {
         try {
-            if (this.sale.articles.find((i: any) => !i.review && !i.deleted) || this.sale.details.find((i: any) => !i.review && !i.deleted)) {
+            if (this.sale.articles.find((i) => !i.review && !i.deleted) || this.sale.details.find((i) => !i.review && !i.deleted)) {
                 this.error = "Debe confirmar la revisión de todos los articulos y detalles adicionales"
             } else {
                 this.dialogs.push({
@@ -1088,7 +1097,7 @@ export class SaleComponent implements OnInit, OnDestroy {
             data.available = data.available
             data.subtotal = data.price * data.quantity
             this.sale.articles.push(data)
-            this.sale.total += data.subtotal
+            this.sale.total = (this.sale.total as number) + data.subtotal
             sessionStorage.setItem("oilgroup-sale", JSON.stringify(this.sale))
             this.dialogs = []
             this.HeaderService.showSuccess("Articulo agregado con exito")
@@ -1100,7 +1109,7 @@ export class SaleComponent implements OnInit, OnDestroy {
     removeArticle(data: any) {
         try {
             this.sale.articles.splice(this.sale.articles.indexOf(data), 1)
-            this.sale.total -= data.subtotal
+            this.sale.total = (this.sale.total as number) - data.subtotal
             sessionStorage.setItem("oilgroup-sale", JSON.stringify(this.sale))
             this.HeaderService.showSuccess("Articulo eliminado con exito")
             this.path = 1
@@ -1114,7 +1123,7 @@ export class SaleComponent implements OnInit, OnDestroy {
         try {
             data.subtotal = parseFloat(data.subtotal)
             this.sale.details.push(data)
-            this.sale.total += data.subtotal
+            this.sale.total = (this.sale.total as number) + data.subtotal
             sessionStorage.setItem("oilgroup-sale", JSON.stringify(this.sale))
             this.dialogs = []
             this.HeaderService.showSuccess("Detalle agregado con exito")
@@ -1126,7 +1135,7 @@ export class SaleComponent implements OnInit, OnDestroy {
     removeDetail(data: any) {
         try {
             this.sale.details.splice(this.sale.details.indexOf(data), 1)
-            this.sale.total -= data.subtotal
+            this.sale.total = (this.sale.total as number) - data.subtotal
             sessionStorage.setItem("oilgroup-sale", JSON.stringify(this.sale))
             this.HeaderService.showSuccess("Detalle eliminado con exito")
             this.path = 1
@@ -1141,7 +1150,7 @@ export class SaleComponent implements OnInit, OnDestroy {
             const subtotal = this.sale.total * data.discount / 100 * -1
             const item = { concept: data.discount + "% OFF", subtotal: subtotal }
             this.sale.details.push(item)
-            this.sale.total += subtotal
+            this.sale.total = (this.sale.total as number) + subtotal
             sessionStorage.setItem("oilgroup-sale", JSON.stringify(this.sale))
             this.dialogs = []
             this.HeaderService.showSuccess("Detalle agregado con exito")
@@ -1191,8 +1200,8 @@ export class SaleComponent implements OnInit, OnDestroy {
     createSale() {
         try {
             const sale = { ...this.sale }
-            sale.payment.import = parseFloat(sale.payment.import)
-            this.SaleService.create({ sale: sale }).then((res: any) => {
+            sale.payment.import = parseFloat(sale.payment.import as string)
+            this.SaleService.create({ sale: sale }).then((res) => {
                 if (res.status == "success") {
                     this.path = 5
                     setTimeout(() => {
@@ -1226,7 +1235,7 @@ export class SaleComponent implements OnInit, OnDestroy {
     reviewSale() {
         try {
             const sale = { ...this.sale }
-            this.SaleService.review({ sale: sale }).then((res: any) => {
+            this.SaleService.review({ sale: sale }).then((res) => {
                 if (res.status == "success") {
                     setTimeout(() => {
                         this.editMode = false
@@ -1252,7 +1261,7 @@ export class SaleComponent implements OnInit, OnDestroy {
     deliverSale() {
         try {
             const sale = { ...this.sale }
-            this.SaleService.deliver({ sale: sale }).then((res: any) => {
+            this.SaleService.deliver({ sale: sale }).then((res) => {
                 if (res.status == "success") {
                     setTimeout(() => {
                         this.sale.status = "Aprobada"
@@ -1276,7 +1285,7 @@ export class SaleComponent implements OnInit, OnDestroy {
 
     billingSale(data: any) {
         try {
-            this.SaleService.billing({ sale: data }).then((res: any) => {
+            this.SaleService.billing({ sale: data }).then((res) => {
                 if (res.status == "success") {
                     setTimeout(() => {
                         this.find(this.sale.id)
@@ -1309,7 +1318,7 @@ export class SaleComponent implements OnInit, OnDestroy {
             this.suscription = this.SaleService.progress.subscribe({
                 next: (data: any) => {
                     if (data.body && data.status) {
-                        const blob: any = new Blob([data.body], { type: 'application/pdf' });
+                        const blob = new Blob([data.body], { type: 'application/pdf' });
                         const objectUrl = URL.createObjectURL(blob);
                         window.open(objectUrl, '_blank');
                         this.dialogs.pop()
@@ -1320,7 +1329,7 @@ export class SaleComponent implements OnInit, OnDestroy {
                         this.dialogs.pop()
                     }
                 },
-                error: (e: any) => {
+                error: (e: unknown) => {
                     console.error("Error", e)
                     this.HeaderService.showError("Error en la conectividad")
                     this.dialogs.pop()
@@ -1334,7 +1343,7 @@ export class SaleComponent implements OnInit, OnDestroy {
     cancelSale() {
         try {
             const sale = { ...this.sale }
-            this.SaleService.cancel({ sale: sale }).then((res: any) => {
+            this.SaleService.cancel({ sale: sale }).then((res) => {
                 if (res.status == "success") {
                     setTimeout(() => {
                         this.sale.status = "Cancelada"
