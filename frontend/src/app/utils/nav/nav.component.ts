@@ -5,6 +5,7 @@ import { NavService } from 'src/app/_shared/service/nav.service';
 import { LoadService } from '../../_shared/service/load.service';
 
 import { Session } from '../../_shared/models/session';
+import { NavItem } from '../../_shared/models/nav';
 @Component({
     selector: 'app-nav',
     templateUrl: './nav.component.html',
@@ -15,7 +16,7 @@ export class NavComponent implements OnInit {
 
     @ViewChild("logo") logo!: ElementRef;
     access = {} as Session
-    items: any = [
+    items: NavItem[] = [
         {
             name: "home",
             icon: "fas fa-th-large",
@@ -121,7 +122,7 @@ export class NavComponent implements OnInit {
         },
     ]
     menuselected = ""
-    pageselected = ""
+    pageselected: string | undefined = ""
 
     constructor(
         private Router: Router,
@@ -137,12 +138,12 @@ export class NavComponent implements OnInit {
                 this.pageselected = data.subpage
             })
             this.access = this.AuthService.getUser()
-        } catch (e) {
+        } catch (e: unknown) {
             console.error("Error", e)
         }
     }
 
-    redirect(link: any, name: any, subname?: any) {
+    redirect(link: string, name: string, subname?: string) {
         try {
             this.menuselected = name
             this.pageselected = subname
@@ -153,7 +154,7 @@ export class NavComponent implements OnInit {
                 }
             }, 0);
             this.Router.navigateByUrl(link);
-        } catch (e) {
+        } catch (e: unknown) {
             console.error("Error", e)
         }
     }
