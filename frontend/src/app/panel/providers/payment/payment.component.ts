@@ -17,7 +17,7 @@ import { ProviderRow } from '../../../_shared/models/provider';
 })
 export class PaymentComponent implements OnInit {
 
-    createMode!: boolean
+    createMode = false
     payment: any = {
         provider: {},
     }

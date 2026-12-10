@@ -17,9 +17,9 @@ import { UserSale, UserUpdate, UserWrite } from '../../../_shared/models/user';
 })
 export class UserComponent implements OnInit, OnDestroy {
 
-    paging!: boolean
-    editMode!: boolean
-    createMode!: boolean
+    paging = false
+    editMode = false
+    createMode = false
     user: any = {
         sales: [],
     }

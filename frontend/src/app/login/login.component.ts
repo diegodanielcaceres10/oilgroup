@@ -13,8 +13,8 @@ import { DialogForm, DialogResponse } from '../_shared/models/dialog';
 export class LoginComponent implements OnInit {
 
     loading = true
-    saving!: boolean
-    error!: string
+    saving = false
+    error = ""
     form: Partial<DialogForm> = {}
 
     constructor(

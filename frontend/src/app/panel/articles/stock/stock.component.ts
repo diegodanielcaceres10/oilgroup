@@ -22,7 +22,7 @@ import { Session } from '../../../_shared/models/session';
 export class StockComponent implements OnInit, OnDestroy {
 
     access = {} as Session
-    paging!: boolean
+    paging = false
     articles: ArticleRow[] = []
     articlesFiltered: ArticleRow[] = []
     articlesView: ArticleRow[] = []

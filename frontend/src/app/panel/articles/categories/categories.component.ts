@@ -17,7 +17,7 @@ import { Filter } from '../../../_shared/models/filter';
 })
 export class CategoriesComponent implements OnInit {
 
-    paging!: boolean
+    paging = false
     categories: Category[] = []
     categoriesFiltered: Category[] = []
     categoriesView: Category[] = []

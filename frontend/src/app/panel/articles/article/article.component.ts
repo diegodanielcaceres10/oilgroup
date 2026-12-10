@@ -30,9 +30,9 @@ import { Provider } from '../../../_shared/models/provider';
 })
 export class ArticleComponent implements OnInit, OnDestroy {
 
-    paging!: boolean
-    editMode!: boolean
-    createMode!: boolean
+    paging = false
+    editMode = false
+    createMode = false
     article: any = {
         provider: {},
     }

@@ -23,9 +23,9 @@ import { Session } from '../../../_shared/models/session';
 export class CustomerComponent implements OnInit, OnDestroy {
 
     access = {} as Session
-    paging!: boolean
-    editMode!: boolean
-    createMode!: boolean
+    paging = false
+    editMode = false
+    createMode = false
     customer: any = {
         user: {},
         sales: [],

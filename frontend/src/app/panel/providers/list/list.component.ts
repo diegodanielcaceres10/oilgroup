@@ -17,7 +17,7 @@ import { ProviderRow } from '../../../_shared/models/provider';
 })
 export class ListComponent implements OnInit {
 
-    paging!: boolean
+    paging = false
     providers: ProviderRow[] = []
     providersFiltered: ProviderRow[] = []
     providersView: ProviderRow[] = []

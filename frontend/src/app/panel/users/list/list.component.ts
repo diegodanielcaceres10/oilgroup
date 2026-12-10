@@ -21,7 +21,7 @@ import { UserRow } from '../../../_shared/models/user';
 export class ListComponent implements OnInit {
 
     access = {} as Session
-    paging!: boolean
+    paging = false
     users: UserRow[] = []
     usersFiltered: UserRow[] = []
     usersView: UserRow[] = []

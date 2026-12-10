@@ -19,11 +19,11 @@ import { ProviderRow } from '../../../_shared/models/provider';
 })
 export class BuyComponent implements OnInit {
 
-    paging!: boolean
+    paging = false
     error = ""
-    createMode!: boolean
-    block!: boolean
-    showCart!: boolean
+    createMode = false
+    block = false
+    showCart = false
     buy: any = {
         provider: {},
         items: [],

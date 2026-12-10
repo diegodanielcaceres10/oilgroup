@@ -21,7 +21,7 @@ import { LicenseRow, LicenseUpload } from '../../../_shared/models/license';
 export class ListComponent implements OnInit {
 
     access = {} as Session
-    paging!: boolean
+    paging = false
     licenses: any = []
     licensesFiltered: any = []
     licensesView: any = []

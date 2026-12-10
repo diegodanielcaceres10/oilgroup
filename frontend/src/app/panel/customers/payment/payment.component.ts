@@ -20,7 +20,7 @@ import { Session } from '../../../_shared/models/session';
 export class PaymentComponent implements OnInit {
 
     access = {} as Session
-    createMode!: boolean
+    createMode = false
     payment: any = {
         customer: {},
     }

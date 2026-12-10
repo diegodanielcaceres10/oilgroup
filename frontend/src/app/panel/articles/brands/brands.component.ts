@@ -17,7 +17,7 @@ import { Filter } from '../../../_shared/models/filter';
 })
 export class BrandsComponent implements OnInit {
 
-    paging!: boolean
+    paging = false
     brands: Brand[] = []
     brandsFiltered: Brand[] = []
     brandsView: Brand[] = []

@@ -26,7 +26,7 @@ export class HeaderComponent implements OnInit {
     access: any = {}
     alerts: Alert[] = []
     alert: Partial<Alert> = {}
-    show!: boolean
+    show = false
 
     constructor(
         private AuthService: AuthService,

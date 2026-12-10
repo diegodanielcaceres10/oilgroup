@@ -17,7 +17,7 @@ import { LicensePayment } from '../../../_shared/models/license';
 })
 export class PaymentsComponent implements OnInit {
 
-    paging!: boolean
+    paging = false
     license: any = {}
     filtered: LicensePayment[] = []
     view: LicensePayment[] = []

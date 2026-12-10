@@ -24,12 +24,12 @@ import { SaleDraft } from '../../../_shared/models/sale';
 export class SaleComponent implements OnInit, OnDestroy {
 
     access = {} as Session
-    paging!: boolean
-    error!: string
-    editMode!: boolean
-    createMode!: boolean
-    block!: boolean
-    showCart!: boolean
+    paging = false
+    error = ""
+    editMode = false
+    createMode = false
+    block = false
+    showCart = false
     sale: SaleDraft = {
         customer: {} as Customer,
         items: [],

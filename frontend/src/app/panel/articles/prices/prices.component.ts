@@ -22,7 +22,7 @@ import { Session } from '../../../_shared/models/session';
 export class PricesComponent implements OnInit, OnDestroy {
 
     access = {} as Session
-    paging!: boolean
+    paging = false
     articles: PriceRow[] = []
     articlesFiltered: PriceRow[] = []
     articlesView: PriceRow[] = []

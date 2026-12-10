@@ -19,7 +19,7 @@ import { Filter } from '../../_shared/models/filter';
 })
 export class ReportComponent implements OnInit, OnDestroy {
 
-    paging!: boolean
+    paging = false
     metrics: any = {}
     path = ""
     report = ""

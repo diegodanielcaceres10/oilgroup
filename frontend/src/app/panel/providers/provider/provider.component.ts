@@ -16,9 +16,9 @@ import { ProviderUpdate, ProviderWrite } from '../../../_shared/models/provider'
 })
 export class ProviderComponent implements OnInit {
 
-    paging!: boolean
-    editMode!: boolean
-    createMode!: boolean
+    paging = false
+    editMode = false
+    createMode = false
     provider: any = {
         articles: [],
         buys: [],

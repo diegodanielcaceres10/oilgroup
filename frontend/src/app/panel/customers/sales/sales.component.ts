@@ -18,7 +18,7 @@ import { SaleFilter, SaleRow } from '../../../_shared/models/sale';
 export class SalesComponent implements OnInit {
 
     access = {} as Session
-    paging!: boolean
+    paging = false
     path = ""
     filter: Record<string, string> = {
         "pendientes": "pending",

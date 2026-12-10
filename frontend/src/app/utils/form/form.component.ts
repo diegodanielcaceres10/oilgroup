@@ -10,12 +10,12 @@ import { DialogForm, FormField, FormSubmit } from '../../_shared/models/dialog';
 })
 export class FormComponent implements OnInit {
 
-    @Input() form!: Partial<DialogForm>
-    @Input() saving!: boolean
+    @Input() form: Partial<DialogForm> = {}
+    @Input() saving = false
     @Output() submitData = new EventEmitter<FormSubmit>()
 
-    FormGroup!: UntypedFormGroup;
-    required!: boolean
+    FormGroup = new UntypedFormGroup({});
+    required = false
     selectedInput = ""
 
     ngOnInit(): void {

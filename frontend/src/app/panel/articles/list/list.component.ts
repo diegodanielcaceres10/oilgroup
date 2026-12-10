@@ -20,7 +20,7 @@ import { Session } from '../../../_shared/models/session';
 export class ListComponent implements OnInit {
 
     access = {} as Session
-    paging!: boolean
+    paging = false
     articles: ArticleRow[] = []
     articlesFiltered: ArticleRow[] = []
     articlesView: ArticleRow[] = []
