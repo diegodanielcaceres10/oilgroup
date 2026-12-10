@@ -1,4 +1,5 @@
 import { Component, OnInit, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
+import { DialogResult } from '../../_shared/models/dialog';
 
 @Component({
     selector: 'app-dialog-modal',
@@ -9,7 +10,7 @@ import { Component, OnInit, Input, Output, EventEmitter, ChangeDetectionStrategy
 export class DialogModalComponent implements OnInit {
 
     @Input() dialog: any
-    @Output() responseDialogModal = new EventEmitter<any>()
+    @Output() responseDialogModal = new EventEmitter<DialogResult>()
 
     paging = false
     saving = false
@@ -59,7 +60,7 @@ export class DialogModalComponent implements OnInit {
         }
     }
 
-    sendResponse(value: any) {
+    sendResponse(value: DialogResult) {
         this.responseDialogModal.emit(value)
     }
 

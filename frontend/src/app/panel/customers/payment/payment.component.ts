@@ -8,7 +8,7 @@ import { HeaderService } from '../../../_shared/service/header.service';
 import { LoadService } from '../../../_shared/service/load.service';
 import { Location } from '@angular/common';
 
-import { Dialog, DialogForm, DialogResponse } from '../../../_shared/models/dialog';
+import { Dialog, DialogForm, DialogResult } from '../../../_shared/models/dialog';
 import { CustomerRow } from '../../../_shared/models/customer';
 import { Session } from '../../../_shared/models/session';
 @Component({
@@ -272,7 +272,7 @@ export class PaymentComponent implements OnInit {
     }
 
     // Define response dialog events
-    responseDialog(data?: DialogResponse) {
+    responseDialog(data: DialogResult) {
         try {
             if (data) {
                 if (data.event == "createPayment") {

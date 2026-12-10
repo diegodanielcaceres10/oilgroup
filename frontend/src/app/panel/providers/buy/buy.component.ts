@@ -9,7 +9,7 @@ import { LoadService } from '../../../_shared/service/load.service';
 import { Location } from '@angular/common';
 
 import { ArticleRow } from '../../../_shared/models/article';
-import { Dialog, DialogForm, DialogResponse } from '../../../_shared/models/dialog';
+import { Dialog, DialogForm, DialogResult } from '../../../_shared/models/dialog';
 import { ProviderRow } from '../../../_shared/models/provider';
 @Component({
     selector: 'app-buy',
@@ -40,7 +40,7 @@ export class BuyComponent implements OnInit {
     path = 0
     dialogs: Dialog[] = []
     form: Partial<DialogForm> = {}
-    steps: any = []
+    steps: DialogForm[] = []
 
     constructor(
         private ActivatedRoute: ActivatedRoute,
@@ -170,6 +170,7 @@ export class BuyComponent implements OnInit {
                     full: true,
                     title: "Articulos registrados del proveedor y/o detalles adicionales",
                     event: "setDetails",
+                    groups: [],
                     buttons: [
                         {
                             icon: "fas fa-chevron-left",
@@ -250,6 +251,7 @@ export class BuyComponent implements OnInit {
                 {
                     full: true,
                     event: "createBuyDialogConfirm",
+                    groups: [],
                     buttons: [
                         {
                             icon: "fas fa-chevron-left",
@@ -302,7 +304,7 @@ export class BuyComponent implements OnInit {
         })
     }
 
-    sendForm(data?: DialogResponse) {
+    sendForm(data: DialogResult) {
         try {
             if (data) {
                 if (data.event == "back" && this.path > 0) {
@@ -578,7 +580,7 @@ export class BuyComponent implements OnInit {
     }
 
     // Define response dialog events
-    responseDialog(data?: DialogResponse) {
+    responseDialog(data: DialogResult) {
         try {
             if (data) {
                 if (data.event == "addArticleDialogForm") {

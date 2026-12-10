@@ -100,4 +100,8 @@ export interface Dialog {
 export interface DialogResponse {
     event: string
     values: any
+    item?: unknown
 }
+
+/** A dialog either returns its event payload or is dismissed by the user. */
+export type DialogResult = DialogResponse | false

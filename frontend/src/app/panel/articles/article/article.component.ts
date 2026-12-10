@@ -17,7 +17,7 @@ import am4themes_animated from "@amcharts/amcharts4/themes/animated";
 import am4themes_dataviz from "@amcharts/amcharts4/themes/dataviz";
 
 import { Subscription } from 'rxjs';
-import { Dialog, DialogForm, DialogResponse } from '../../../_shared/models/dialog';
+import { Dialog, DialogForm, DialogResult } from '../../../_shared/models/dialog';
 import { ArticleProfitability } from '../../../_shared/models/article';
 import { Brand } from '../../../_shared/models/brand';
 import { Category } from '../../../_shared/models/category';
@@ -556,7 +556,7 @@ export class ArticleComponent implements OnInit, OnDestroy {
     }
 
     // Define response dialog events
-    responseDialog(data?: DialogResponse) {
+    responseDialog(data: DialogResult) {
         try {
             if (data) {
                 if (data.event == "createArticle") {

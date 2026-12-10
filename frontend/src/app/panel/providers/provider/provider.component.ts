@@ -6,7 +6,7 @@ import { HeaderService } from '../../../_shared/service/header.service';
 import { LoadService } from '../../../_shared/service/load.service';
 import { Location } from '@angular/common';
 
-import { Dialog, DialogForm, DialogResponse } from '../../../_shared/models/dialog';
+import { Dialog, DialogForm, DialogResult } from '../../../_shared/models/dialog';
 import { ProviderUpdate, ProviderWrite } from '../../../_shared/models/provider';
 @Component({
     selector: 'app-provider',
@@ -188,7 +188,7 @@ export class ProviderComponent implements OnInit {
         }
     }
 
-    sendForm(data?: DialogResponse) {
+    sendForm(data: DialogResult) {
         try {
             if (data) {
                 if (data.event == "createProviderDialogConfirm") {
@@ -239,7 +239,7 @@ export class ProviderComponent implements OnInit {
     }
 
     // Define response dialog events
-    responseDialog(data?: DialogResponse) {
+    responseDialog(data: DialogResult) {
         try {
             if (data) {
                 if (data.event == "createProvider") {

@@ -7,7 +7,7 @@ import { LoadService } from '../../../_shared/service/load.service';
 import { Location } from '@angular/common';
 import moment from 'moment';
 
-import { Dialog, DialogResponse } from '../../../_shared/models/dialog';
+import { Dialog, DialogResult } from '../../../_shared/models/dialog';
 import { LicensePayment } from '../../../_shared/models/license';
 @Component({
     selector: 'app-payments',
@@ -190,7 +190,7 @@ export class PaymentsComponent implements OnInit {
     }
 
     // Define response dialog events
-    responseDialog(data?: DialogResponse) {
+    responseDialog(data: DialogResult) {
         try {
             if (data) {
                 if (data.event == "setPaymentDialogConfirm") {

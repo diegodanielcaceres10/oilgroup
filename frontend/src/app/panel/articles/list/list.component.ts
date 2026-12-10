@@ -8,7 +8,7 @@ import { LoadService } from '../../../_shared/service/load.service';
 import { Location } from '@angular/common';
 
 import { Filter } from '../../../_shared/models/filter';
-import { Dialog, DialogResponse } from '../../../_shared/models/dialog';
+import { Dialog, DialogResult } from '../../../_shared/models/dialog';
 import { ArticleRow } from '../../../_shared/models/article';
 import { Session } from '../../../_shared/models/session';
 @Component({
@@ -229,7 +229,7 @@ export class ListComponent implements OnInit {
     }
 
     // Define response dialog events
-    responseDialog(data?: DialogResponse) {
+    responseDialog(data: DialogResult) {
         try {
             if (data) {
                 if (data.event == "getAll") {

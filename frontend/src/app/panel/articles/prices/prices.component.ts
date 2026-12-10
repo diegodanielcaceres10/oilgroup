@@ -10,7 +10,7 @@ import { HttpEventType } from '@angular/common/http';
 
 import { Subscription } from 'rxjs';
 import { Filter } from '../../../_shared/models/filter';
-import { Dialog, DialogForm, DialogResponse } from '../../../_shared/models/dialog';
+import { Dialog, DialogForm, DialogResult } from '../../../_shared/models/dialog';
 import { PriceRow } from '../../../_shared/models/article';
 import { Session } from '../../../_shared/models/session';
 @Component({
@@ -303,7 +303,7 @@ export class PricesComponent implements OnInit, OnDestroy {
     }
 
     // Define response dialog events
-    responseDialog(data?: DialogResponse) {
+    responseDialog(data: DialogResult) {
         try {
             if (data) {
                 if (data.event == "getAll") {

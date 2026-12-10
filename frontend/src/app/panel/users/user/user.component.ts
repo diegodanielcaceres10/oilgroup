@@ -7,7 +7,7 @@ import { LoadService } from '../../../_shared/service/load.service';
 import { Location } from '@angular/common';
 
 import { Subscription } from 'rxjs';
-import { Dialog, DialogForm, DialogResponse } from '../../../_shared/models/dialog';
+import { Dialog, DialogForm, DialogResult } from '../../../_shared/models/dialog';
 import { UserSale, UserUpdate, UserWrite } from '../../../_shared/models/user';
 @Component({
     selector: 'app-user',
@@ -194,7 +194,7 @@ export class UserComponent implements OnInit, OnDestroy {
         }
     }
 
-    sendForm(data?: DialogResponse) {
+    sendForm(data: DialogResult) {
         try {
             if (data) {
                 if (data.event == "createUserDialogConfirm") {
@@ -284,7 +284,7 @@ export class UserComponent implements OnInit, OnDestroy {
     }
 
     // Define response dialog events
-    responseDialog(data?: DialogResponse) {
+    responseDialog(data: DialogResult) {
         try {
             if (data) {
                 if (data.event == "createUser") {

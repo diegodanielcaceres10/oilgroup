@@ -9,7 +9,7 @@ import { Location } from '@angular/common';
 
 
 import { Session } from '../../../_shared/models/session';
-import { Dialog, DialogResponse } from '../../../_shared/models/dialog';
+import { Dialog, DialogResult } from '../../../_shared/models/dialog';
 import { Filter } from '../../../_shared/models/filter';
 import { UserRow } from '../../../_shared/models/user';
 @Component({
@@ -218,7 +218,7 @@ export class ListComponent implements OnInit {
     }
 
     // Define response dialog events
-    responseDialog(data?: DialogResponse) {
+    responseDialog(data: DialogResult) {
         try {
             if (data) {
                 if (data.event == "getAll") {

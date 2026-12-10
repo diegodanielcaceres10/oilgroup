@@ -5,6 +5,7 @@ import { trigger, style, animate, transition } from '@angular/animations';
 import moment from 'moment';
 
 import { Alert } from '../../_shared/models/alert';
+import { Session } from '../../_shared/models/session';
 @Component({
     selector: 'app-header',
     templateUrl: './header.component.html',
@@ -23,7 +24,7 @@ import { Alert } from '../../_shared/models/alert';
 })
 export class HeaderComponent implements OnInit {
 
-    access: any = {}
+    access = {} as Session
     alerts: Alert[] = []
     alert: Partial<Alert> = {}
     show = false

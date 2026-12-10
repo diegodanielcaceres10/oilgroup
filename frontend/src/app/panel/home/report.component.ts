@@ -9,7 +9,7 @@ import moment from 'moment';
 import { HttpEventType } from '@angular/common/http';
 
 import { Subscription } from 'rxjs';
-import { Dialog, DialogResponse } from '../../_shared/models/dialog';
+import { Dialog, DialogResult } from '../../_shared/models/dialog';
 import { Filter } from '../../_shared/models/filter';
 @Component({
     selector: 'app-report',
@@ -250,7 +250,7 @@ export class ReportComponent implements OnInit, OnDestroy {
     }
 
     // Define response dialog events
-    responseDialog(data?: DialogResponse) {
+    responseDialog(data: DialogResult) {
         try {
             if (data) {
                 if (data.event == "getAll") {

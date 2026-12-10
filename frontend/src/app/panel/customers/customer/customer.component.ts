@@ -10,7 +10,7 @@ import { Location } from '@angular/common';
 import { HttpEventType } from '@angular/common/http';
 
 import { Subscription } from 'rxjs';
-import { Dialog, DialogForm, DialogResponse } from '../../../_shared/models/dialog';
+import { Dialog, DialogForm, DialogResult } from '../../../_shared/models/dialog';
 import { CustomerMovement, CustomerUpdate, CustomerWrite } from '../../../_shared/models/customer';
 import { User } from '../../../_shared/models/user';
 import { Session } from '../../../_shared/models/session';
@@ -312,7 +312,7 @@ export class CustomerComponent implements OnInit, OnDestroy {
     }
 
     // Define response dialog events
-    responseDialog(data?: DialogResponse) {
+    responseDialog(data: DialogResult) {
         try {
             if (data) {
                 if (data.event == "createCustomer") {

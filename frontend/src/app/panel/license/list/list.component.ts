@@ -10,8 +10,8 @@ import { environment } from 'src/environments/environment';
 import moment from 'moment';
 
 import { Session } from '../../../_shared/models/session';
-import { Dialog, DialogResponse } from '../../../_shared/models/dialog';
-import { LicenseRow, LicenseUpload } from '../../../_shared/models/license';
+import { Dialog, DialogResult } from '../../../_shared/models/dialog';
+import { LicenseListRow, LicenseRow, LicenseUpload } from '../../../_shared/models/license';
 @Component({
     selector: 'app-list',
     templateUrl: './list.component.html',
@@ -22,9 +22,9 @@ export class ListComponent implements OnInit {
 
     access = {} as Session
     paging = false
-    licenses: any = []
-    licensesFiltered: any = []
-    licensesView: any = []
+    licenses: LicenseListRow[] = []
+    licensesFiltered: LicenseListRow[] = []
+    licensesView: LicenseListRow[] = []
     page = 1
     pages = 1
     maxitems = 20
@@ -66,7 +66,7 @@ export class ListComponent implements OnInit {
                 if (res.status == "success") {
                     this.licenses = res.data
                     this.licensesFiltered = res.data
-                    const current = this.licensesFiltered && this.licensesFiltered.find((i: any) => i.current);
+                    const current = this.licensesFiltered && this.licensesFiltered.find((i) => i.current);
                     if (current) {
                         if (current.coefficient_validate) {
                             const validatetime = current.coefficient_validate && moment(current.coefficient_validate).format("YYYY-MM-DD, HH:mm:ss");
@@ -191,7 +191,7 @@ export class ListComponent implements OnInit {
     }
 
     // Define response dialog events
-    responseDialog(data?: DialogResponse) {
+    responseDialog(data: DialogResult) {
         try {
             if (data) {
                 if (data.event == "getAll") {
@@ -216,7 +216,7 @@ export class ListComponent implements OnInit {
         }
     }
 
-    calcDollar(data: any) {
+    calcDollar(data: LicenseListRow) {
         try {
             data.loading = true;
             this.LicenseService.getDollar().then((res) => {
@@ -240,7 +240,7 @@ export class ListComponent implements OnInit {
         }
     }
 
-    setPrice(data: any) {
+    setPrice(data: LicenseListRow) {
         try {
             this.LicenseService.price({ license: data }).then((res) => {
                 if (res.status == "success") {
@@ -267,7 +267,7 @@ export class ListComponent implements OnInit {
         }
     }
 
-    removePrice(data: any, timeout: number) {
+    removePrice(data: LicenseListRow, timeout: number) {
         try {
             setTimeout(() => {
                 this.LicenseService.remove({ license: data }).then((res) => {
@@ -297,7 +297,7 @@ export class ListComponent implements OnInit {
                         this.HeaderService.showSuccess("Comprobante adjunto con exito.");
                         this.dialogs = [];
                         if (this.licensesView) {
-                            this.licensesView.some((i: any) => {
+                            this.licensesView.some((i) => {
                                 if (i.id == data.id) {
                                     i.status = "Analisis";
                                     return true;

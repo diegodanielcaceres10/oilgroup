@@ -7,7 +7,7 @@ import { HeaderService } from '../../../_shared/service/header.service';
 import { LoadService } from '../../../_shared/service/load.service';
 import { Location } from '@angular/common';
 
-import { Dialog, DialogForm, DialogResponse } from '../../../_shared/models/dialog';
+import { Dialog, DialogForm, DialogResult } from '../../../_shared/models/dialog';
 import { ProviderRow } from '../../../_shared/models/provider';
 @Component({
     selector: 'app-payment',
@@ -146,7 +146,7 @@ export class PaymentComponent implements OnInit {
         }
     }
 
-    sendForm(data?: DialogResponse) {
+    sendForm(data: DialogResult) {
         try {
             if (data) {
                 this.createProviderPaymentDialogConfirm(data.values)
@@ -185,7 +185,7 @@ export class PaymentComponent implements OnInit {
     }
 
     // Define events
-    responseDialog(data?: DialogResponse) {
+    responseDialog(data: DialogResult) {
         try {
             if (data) {
                 if (data.event == "createPayment") {
