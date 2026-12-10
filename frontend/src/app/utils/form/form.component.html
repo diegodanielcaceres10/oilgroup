@@ -3,7 +3,7 @@
     <div class="form__title">{{ form.title }}</div>
   }
 
-  @for (group of form.groups; track group) {
+  @for (group of form.groups!; track group) {
     <div class="form__group">
       @if (group.section) {
         <div class="form__section">{{ group.section }}</div>
@@ -60,7 +60,7 @@
                   }
                   @for (option of field.optionsView; track option) {
                     <li (click)="selectOption(field, option);selectedInput = ''" class="form__option form__option-valid">
-                      <span>{{ option[field.nameLabel] }}</span>
+                      <span>{{ getValueProperty(option, field.nameLabel) }}</span>
                     </li>
                   }
                 </ul>
@@ -73,7 +73,7 @@
                   @for (option of field.optionsView; track option) {
                     <li (click)="selectOption(field, option);selectedInput = ''" class="form__option form__option-valid">
                       @for (name of field.namesLabel; track name) {
-                        <span>{{ option[name] }} </span>
+                        <span>{{ getValueProperty(option, name) }} </span>
                       }
                     </li>
                   }
@@ -120,16 +120,16 @@
           @if (field.type == 'file') {
             <input #fileInput (change)="drawFile(fileInput.files, field)" title="" type="file">
           }
-          @if (field.type == 'file' && (!field.value || !field.value.name)) {
+          @if (field.type == 'file' && !fileName(field.value)) {
             <span>Seleccionar...</span>
           }
-          @if (field.type == 'file' && field.value && field.value.name) {
-            <span>{{ field.value.name }}</span>
+          @if (field.type == 'file' && fileName(field.value)) {
+            <span>{{ fileName(field.value) }}</span>
           }
           <!-- radio input -->
           @if (field.type == 'radio') {
             <div>
-              @for (radio of field.radios; track radio) {
+              @for (radio of field.radios ?? []; track radio) {
                 <span class="form__radio">
                   <input [formControlName]="field.name" (focus)="selectedInput = field.name" type="radio" [value]="radio.value">
                   <label></label>
@@ -149,7 +149,7 @@
 
   <div class="form__group">
     <div class="form__box form__box-buttons">
-      @for (button of form.buttons; track button) {
+      @for (button of form.buttons!; track button) {
         <button [ngClass]="{ 'form__button-primary' : button.primary }" (click)="eventForm(button.type)" (focus)="selectedInput = 'submit'" [type]="button.type == 'submit' ? 'submit' : 'button'">@if (saving && button.saving) {
           <span><i class="fas fa-spinner spin"></i></span>
           }@if (!saving || !button.saving) {

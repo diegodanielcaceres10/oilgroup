@@ -3,17 +3,31 @@ export interface FormField {
     name: string
     type: string
     label?: string | null
-    value?: any
+    value?: unknown
     required?: boolean
     disabled?: boolean
     creatable?: boolean
+    autocomplete?: boolean
     max?: string | number
+    min?: string | number
     symbol?: string
+    text?: string
     id?: string
-    options?: any[]
+    options?: unknown[]
+    optionsView?: unknown[]
     nameValue?: string
     nameLabel?: string
     namesLabel?: string[]
+    show?: boolean
+    error?: 'FORMAT' | 'SIZE'
+    radios?: FormRadio[]
+    rules?: FormRule[]
+}
+
+/** Option rendered by a radio form field. */
+export interface FormRadio {
+    text: string
+    value: unknown
 }
 
 export interface DialogButton {
@@ -26,15 +40,21 @@ export interface DialogButton {
 
 export interface DialogGroup {
     fields: FormField[]
+    section?: string
 }
 
 /** Rule of a form: when field `name` has one of `values`, the `names` fields become required (`type` is the kind of requirement). */
 export interface FormRule {
     name: string
-    values: string[]
-    type: string
+    values: unknown[]
+    type: 'required' | 'disabled' | 'enabled' | 'text' | 'date'
     names: string[]
 }
+
+/** Result emitted by the reusable form component. */
+export type FormSubmit =
+    | { values: Record<string, unknown> | null; event: string }
+    | false
 
 export interface DialogForm {
     full: boolean

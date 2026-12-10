@@ -1,5 +1,6 @@
 import { Component, OnInit, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
-import { Validators, UntypedFormGroup, UntypedFormControl } from '@angular/forms';
+import { Validators, UntypedFormGroup, UntypedFormControl, ValidatorFn } from '@angular/forms';
+import { DialogForm, FormField, FormSubmit } from '../../_shared/models/dialog';
 
 @Component({
     selector: 'app-form',
@@ -9,9 +10,9 @@ import { Validators, UntypedFormGroup, UntypedFormControl } from '@angular/forms
 })
 export class FormComponent implements OnInit {
 
-    @Input() form: any
+    @Input() form!: Partial<DialogForm>
     @Input() saving!: boolean
-    @Output() submitData = new EventEmitter<any>()
+    @Output() submitData = new EventEmitter<FormSubmit>()
 
     FormGroup!: UntypedFormGroup;
     required!: boolean
@@ -20,23 +21,23 @@ export class FormComponent implements OnInit {
     ngOnInit(): void {
         this.FormGroup = new UntypedFormGroup({});
         if (this.form.groups && this.form.groups.length > 0) {
-            this.form.groups.map((group: any) => {
-                group.fields.map((field: any) => {
-                    const validators = []
+            this.form.groups.map((group) => {
+                group.fields.map((field) => {
+                    const validators: ValidatorFn[] = []
                     if (field.required) validators.push(Validators.required)
-                    if (field.max) validators.push(Validators.max(field.max))
+                    if (field.max) validators.push(Validators.max(field.max as number))
                     if (field.type == "select" && field.id) {
-                        this.FormGroup.addControl(field.id, new UntypedFormControl(field.value && field.value[field.nameValue] ? field.value[field.nameValue] : "", validators))
+                        this.FormGroup.addControl(field.id, new UntypedFormControl(this.getValueProperty(field.value, field.nameValue) || "", validators))
                         if (field.nameLabel) {
                             this.FormGroup.addControl(field.name, new UntypedFormControl({
-                                value: field.value && field.value[field.nameLabel] ? field.value[field.nameLabel] : "",
+                                value: this.getValueProperty(field.value, field.nameLabel) || "",
                                 disabled: field.disabled,
                             }, validators))
                         } else if (field.namesLabel && field.namesLabel.length > 0) {
                             let values = ""
                             if (field.value) {
                                 for (const name of field.namesLabel) {
-                                    values += field.value[name] + " "
+                                    values += this.getValueProperty(field.value, name) + " "
                                 }
                             }
                             this.FormGroup.addControl(field.name, new UntypedFormControl({
@@ -59,8 +60,8 @@ export class FormComponent implements OnInit {
                     }
                 })
             })
-            this.form.groups.map((group: any) => {
-                group.fields.map((field: any) => {
+            this.form.groups.map((group) => {
+                group.fields.map((field) => {
                     this.changed(field)
                 })
             })
@@ -68,19 +69,19 @@ export class FormComponent implements OnInit {
         
     }
 
-    changed(field: any) {
+    changed(field: FormField) {
         this.required = false
         const value = this.FormGroup.controls[field.name].value
         if (this.form.rules && this.form.rules.length > 0) {
-            this.form.rules.map((r: any) => {
+            this.form.rules.map((r) => {
                 if (r.name == field.name) {
-                    r.names.map((n: any) => {
+                    r.names.map((n) => {
                         if (r.type == "required") {
                             this.FormGroup.controls[n].setValidators(r.values.indexOf(value) > - 1 ? [Validators.required] : null)
                             this.FormGroup.controls[n].updateValueAndValidity()
-                            this.form.groups.some((g: any) => {
+                            this.form.groups!.some((g) => {
                                 let ok = false
-                                g.fields.some((f: any) => {
+                                g.fields.some((f) => {
                                     if (f.name == n) {
                                         f.required = r.values.indexOf(value) > - 1 ? true : false
                                         ok = true
@@ -102,9 +103,9 @@ export class FormComponent implements OnInit {
                                 this.FormGroup.controls[n].disable()
                             }
                         } else if (r.type == "text") {
-                            this.form.groups.some((g: any) => {
+                            this.form.groups!.some((g) => {
                                 let ok = false
-                                g.fields.some((f: any) => {
+                                g.fields.some((f) => {
                                     if (f.name == n) {
                                         f.type = r.values.indexOf(value) > - 1 ? "text" : "hidden"
                                         ok = true
@@ -114,9 +115,9 @@ export class FormComponent implements OnInit {
                                 if (ok) return true
                             })
                         } else if (r.type == "date") {
-                            this.form.groups.some((g: any) => {
+                            this.form.groups!.some((g) => {
                                 let ok = false
-                                g.fields.some((f: any) => {
+                                g.fields.some((f) => {
                                     if (f.name == n) {
                                         f.type = r.values.indexOf(value) > - 1 ? "date" : "hidden"
                                         ok = true
@@ -130,39 +131,38 @@ export class FormComponent implements OnInit {
                 }
             })
         }
-        this.form.groups.map((g: any) => {
-            g.fields.map((f: any) => {
+        this.form.groups!.map((g) => {
+            g.fields.map((f) => {
                 if (f && f.rules && f.rules.length > 0) {
                 }
             })
         })
         if (value && field && field.options && field.options.length > 0 && (field.type == "text" || field.creatable)) {
-            field.optionsView = field.options.filter((i: any) => i.toLowerCase().includes(this.FormGroup.controls[field.name].value.toLowerCase()))
+            field.optionsView = field.options.filter((i) => typeof i == "string" && i.toLowerCase().includes(this.FormGroup.controls[field.name].value.toLowerCase()))
         } else {
             field.optionsView = field.options
         }
     }
 
-    selectOption(field: any, value: any) {
+    selectOption(field: FormField, value: unknown) {
         if (field.type == "select" && field.id && field.nameLabel) {
-            this.FormGroup.controls[field.id].setValue(value[field.nameValue])
-            this.FormGroup.controls[field.name].setValue(value[field.nameLabel])
+            this.FormGroup.controls[field.id].setValue(this.getValueProperty(value, field.nameValue))
+            this.FormGroup.controls[field.name].setValue(this.getValueProperty(value, field.nameLabel))
         } else if (field.type == "select" && field.id && field.namesLabel && field.namesLabel.length > 0) {
             let values = ""
             for (const name of field.namesLabel) {
-                values += value[name] + " "
+                values += this.getValueProperty(value, name) + " "
             }
-            this.FormGroup.controls[field.id].setValue(value[field.nameValue])
+            this.FormGroup.controls[field.id].setValue(this.getValueProperty(value, field.nameValue))
             this.FormGroup.controls[field.name].setValue(values)
         } else if (field.type != "select" || !field.id) {
             this.FormGroup.controls[field.name].setValue(value)
         }
     }
 
-    drawFile(files: any, field: any) {
+    drawFile(files: FileList | null, field: FormField) {
         try {
-            for (const item of files) {
-                const file: File = item;
+            for (const file of Array.from(files || [])) {
                 if (["application/pdf", "image/png", "image/jpeg", "image/jpg"].indexOf(file.type) == -1) {
                     field.error = "FORMAT";
                     return;
@@ -175,12 +175,12 @@ export class FormComponent implements OnInit {
                 this.FormGroup.controls[field.name].setValue(file);
                 this.FormGroup.markAllAsTouched();
             };
-        } catch (e) {
+        } catch (e: unknown) {
             console.error("Error", e);
         };
     }
 
-    eventForm(type: any) {
+    eventForm(type: string) {
         if (type == "next") {
             this.required = false
             this.saving = true
@@ -188,7 +188,7 @@ export class FormComponent implements OnInit {
                 this.required = true
                 this.saving = false
             } else {
-                this.submitData.emit({ values: this.FormGroup.value, event: this.form.event })
+                this.submitData.emit({ values: this.FormGroup.value as Record<string, unknown>, event: this.form.event! })
             }
         } else if (type != "submit") {
             this.required = false
@@ -204,9 +204,19 @@ export class FormComponent implements OnInit {
             this.required = true
             this.saving = false
         } else if (this.FormGroup.touched) {
-            this.submitData.emit({ values: this.FormGroup.value, event: this.form.event })
+            this.submitData.emit({ values: this.FormGroup.value as Record<string, unknown>, event: this.form.event! })
         } else {
             this.submitData.emit(false)
         }
+    }
+
+    getValueProperty(value: unknown, name: string | undefined): unknown {
+        if (!value || typeof value != "object" || !name) return undefined
+        return (value as Record<string, unknown>)[name]
+    }
+
+    fileName(value: unknown): string | undefined {
+        const name = this.getValueProperty(value, "name")
+        return typeof name == "string" ? name : undefined
     }
 }
