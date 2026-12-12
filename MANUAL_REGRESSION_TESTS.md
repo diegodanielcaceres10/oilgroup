@@ -20,7 +20,7 @@ No se debe avanzar si falla un caso crítico de autenticación, ventas, compras,
    docker compose exec -T db sh -c 'mysql -u root -p"$MYSQL_ROOT_PASSWORD" oilgroup < /seed/001-local-development.sql'
    ```
 
-3. Abrir el frontend en `http://localhost:6004`.
+3. Abrir el frontend en `http://localhost:4007`.
 4. Usar la cuenta de prueba `devseller` / `test123`.
 5. Abrir las herramientas de desarrollo del navegador y conservar visible la pestaña **Console** y **Network**.
 6. Crear una copia del resultado de esta checklist para el major evaluado, por ejemplo: `docs/test-evidence/angular-16.md`.

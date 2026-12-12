@@ -4,7 +4,7 @@
 
 Ejecutá `docker compose up --build` desde la raíz del repositorio.
 
-- Frontend: `http://localhost:6004`
+- Frontend: `http://localhost:4007`
 - API: `http://localhost:6006/local/oilgroup/api/`
 - MySQL: `localhost:3006` (base `oilgroup`, usuario `oilgroup`)
 

@@ -5,7 +5,7 @@ services:
       dockerfile: docker/web/Dockerfile
     container_name: oilgroup-web
     ports:
-      - "6004:4200"
+      - "4007:4200"
     volumes:
       - ./frontend:/app
       - /app/node_modules

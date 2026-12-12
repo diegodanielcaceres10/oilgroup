@@ -12,7 +12,7 @@ Run `npm start` for a dev server. Navigate to `http://localhost:4200/`. The app 
 
 ## Docker development environment
 
-From the repository root, run `docker compose up --build`. The frontend is available at `http://localhost:6004/` and source changes under `frontend/` trigger a reload. Stop it with `docker compose down`.
+From the repository root, run `docker compose up --build`. The frontend is available at `http://localhost:4007/` and source changes under `frontend/` trigger a reload. Stop it with `docker compose down`.
 
 ## Code scaffolding
 
