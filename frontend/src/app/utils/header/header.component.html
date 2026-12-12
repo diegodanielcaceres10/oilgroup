@@ -6,7 +6,7 @@
         <strong>{{ access.lastname }}</strong> {{ access.firstname }}
       </div>
     </div>
-    @if (access.license && access.license.active && access.license.days < 6 && access.license.days > 1 && !access.license.expired) {
+    @if (access.license && access.license.active && access.license.days !== undefined && access.license.days < 6 && access.license.days > 1 && !access.license.expired) {
       <span class="header__license">Licencia vence en {{ access.license.days }} días</span>
     }
     @if (access.license && access.license.active && access.license.days == 1 && !access.license.expired) {
@@ -15,10 +15,10 @@
     @if (access.license && access.license.active && access.license.days == 0 && !access.license.expired) {
       <span class="header__license">Licencia vence hoy</span>
     }
-    @if (access.license && access.license.active && access.license.days > 5 && access.license.expired) {
+    @if (access.license && access.license.active && access.license.days !== undefined && access.license.days > 5 && access.license.expired) {
       <span class="header__license header__license-expired">Licencia vencida</span>
     }
-    @if (access.license && access.license.active && access.license.days < 6 && access.license.days > 1 && access.license.expired) {
+    @if (access.license && access.license.active && access.license.days !== undefined && access.license.days < 6 && access.license.days > 1 && access.license.expired) {
       <span class="header__license header__license-expired">Licencia se suspende en {{ access.license.days }} días</span>
     }
     @if (access.license && access.license.active && access.license.days == 1 && access.license.expired) {

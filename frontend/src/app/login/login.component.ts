@@ -2,7 +2,7 @@ import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../_shared/service/auth.service';
 import { LoadService } from '../_shared/service/load.service';
-import { DialogForm, DialogResponse } from '../_shared/models/dialog';
+import { DialogForm, DialogResult } from '../_shared/models/dialog';
 
 @Component({
     selector: 'app-login',
@@ -75,7 +75,8 @@ export class LoginComponent implements OnInit {
         }
     }
 
-    login(data: DialogResponse) {
+    login(data: DialogResult) {
+        if (!data) return
         try {
             this.saving = true
             this.AuthService.logIn(data.values).then((res) => {
