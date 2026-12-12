@@ -256,9 +256,10 @@ export class ReportComponent implements OnInit, OnDestroy {
                 if (data.event == "getAll") {
                     this.filters.map((i) => {
                         if (i.type == "select" && i.id) {
-                            i.value = {}
-                            i.value[i.nameValue] = data.values[i.id]
-                            i.value[i.nameLabel] = data.values[i.name]
+                            i.value = {
+                                [i.nameValue]: data.values[i.id],
+                                [i.nameLabel]: data.values[i.name],
+                            }
                         } else {
                             i.value = data.values[i.name] || ""
                         }

@@ -45,6 +45,7 @@ export interface LookupFilter extends FilterBase {
     id: string
     nameValue: string
     nameLabel: string
+    value?: Record<string, unknown> | null
 }
 
 export type Filter = HiddenFilter | PlainFilter | LookupFilter
