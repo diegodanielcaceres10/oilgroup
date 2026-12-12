@@ -2,197 +2,74 @@
 
 ## Objetivo
 
-Actualizar `frontend/` de Angular 11.2 a Angular 22 de forma gradual, verificable y reversible. La migración incluye Angular, Angular CLI, TypeScript, Node.js, herramientas de calidad y pruebas end-to-end.
+Cerrar la migración de `frontend/` a Angular 22 de forma gradual y verificable. La actualización de dependencias, el Docker y el lint ya están hechos; falta que el build de producción compile con `strict` y `strictTemplates`, y reemplazar las pruebas.
 
-No se debe actualizar directamente de Angular 11 a 22 ni usar `--force` para ignorar conflictos de dependencias.
+No usar `--force` para ignorar conflictos de dependencias ni mezclar cambios funcionales o visuales con los arreglos de tipado.
 
-## Estado inicial
+## Estado actual
 
-| Componente            | Versión / estado actual               |
-| --------------------- | ------------------------------------- |
-| Angular y Angular CLI | 11.2.x                                |
-| TypeScript            | 4.1.x                                 |
-| RxJS                  | 6.6.x                                 |
-| Node para Docker web  | 14                                    |
-| Testing unitario      | Karma + Jasmine                       |
-| E2E                   | Protractor                            |
-| Lint                  | TSLint                                |
-| Arquitectura          | `NgModule` y lazy-loading por módulos |
+| Componente           | Estado                                                        |
+| -------------------- | ------------------------------------------------------------- |
+| Angular y CLI        | 22.2.x                                                        |
+| TypeScript           | 6.0                                                           |
+| RxJS / zone.js       | 7.8 / 0.15                                                    |
+| Node para Docker web | 22 (`node:22-bookworm`)                                       |
+| Lint                 | ESLint con `angular-eslint`; 0 errores y 1051 warnings        |
+| TSLint, Protractor   | Eliminados                                                    |
+| `toPromise()`        | Reemplazado en todo `src`                                     |
+| Build de producción  | **Falla**: 124 errores de tipos (`strict` y `strictTemplates`) |
+| Tests unitarios      | No hay runner ni script `test`                                |
+| E2E                  | No hay                                                        |
+| CI                   | No hay workflow                                               |
+| Arquitectura         | 15 `NgModule`; la migración a standalone queda para después   |
 
-## Requisitos de destino
+El frontend se publica en `http://localhost:4007`; dentro del contenedor sigue en el puerto 4200.
 
-Angular 22 requiere una versión moderna de Node y TypeScript. Confirmar las versiones exactas antes de comenzar cada tramo en la [tabla oficial de compatibilidad](https://angular.dev/reference/versions).
+## Fase 1: build de producción en verde
 
-Al momento de preparar este documento, Angular 22 requiere:
+Corregir los 124 errores de tipos por grupos, sin cambiar comportamiento. Cada subentrega elimina los errores de sus archivos y se valida con `npm run build-prd`; el build completo recién pasa al cerrar la última.
 
-- Node.js `^22.22.3`, `^24.15.0` o `^26.0.0`.
-- TypeScript `>=6.0.0 <6.1.0`.
-- RxJS `^6.5.3` o `^7.4.0`.
+| Paso | Alcance                                                         |
+| ---- | --------------------------------------------------------------- |
+| 1    | `customers/sale` (ts y html)                                    |
+| 2    | `home/report` (ts y html)                                       |
+| 3    | `users/list` y `providers/list`                                 |
+| 4    | `customers/list` y `articles/list`                              |
+| 5    | `articles/stock` y `articles/prices`                            |
+| 6    | `articles/categories`, `articles/brands` y `utils/header`       |
+| 7    | `license/list`, `license.service.ts` y `login`                  |
 
-Para el destino se recomienda Node 22 LTS y RxJS 7.
+Reglas:
 
-## Principios de ejecución
+- Tipar con interfaces explícitas; no usar `any`, `as unknown as`, `!` ni `@ts-ignore`.
+- Si un arreglo toca comportamiento (por ejemplo `Moment` pasado al pipe `date`), escribir primero un test que reproduzca el fallo.
+- No desactivar `strict` ni `strictTemplates` para cerrar errores.
 
-1. Crear una rama dedicada por tramo y un commit por major de Angular.
-2. Actualizar al último patch de cada major, sin saltear majors.
-3. Ejecutar las migraciones oficiales de `ng update`; no editar manualmente sus cambios antes de revisar el resultado.
-4. Mantener una versión funcional y desplegable al terminar cada major.
-5. No combinar cambios funcionales, rediseño visual o migración a standalone con el salto inicial de framework.
-6. No usar `--force` sin documentar la incompatibilidad, el impacto y la alternativa descartada.
+## Fase 2: pruebas y CI
 
-## Preparación
+Cada dependencia nueva se propone antes de agregarla.
 
-### 1. Línea base funcional
+1. Runner de tests unitarios, con specs para servicios, guards, interceptors y componentes con lógica.
+2. E2E con Playwright para login, ventas y facturación, reemplazando los escenarios que cubría Protractor.
+3. Workflow de CI que ejecute lint, build de producción y tests en cada push.
 
-Antes de tocar dependencias, registrar evidencia de estos flujos sobre el entorno Docker:
+## Fase 3: calidad y limpieza
 
-- Login y persistencia de sesión.
-- ABM de usuarios, clientes, proveedores y artículos.
-- Stock, precios y medidas.
-- Compras y pagos a proveedores.
-- Ventas, revisión, entrega, facturación y cobros.
-- Métricas, reportes y exportación de PDF.
-- Carga de archivos de licencia.
-
-Documentar URL, payload esperado y respuesta de cada endpoint crítico. Los smoke tests deben ejecutarse contra el backend y la DB locales.
-
-### 2. Copia de seguridad y aislamiento
-
-```bash
-git status
-docker compose exec -T db sh -c 'mysqldump -u root -p"$MYSQL_ROOT_PASSWORD" oilgroup' > backup-before-angular-migration.sql
-```
-
-No correr `docker compose down -v` durante la migración: elimina el volumen de MySQL local.
-
-### 3. Limpiar el entorno Node
-
-Usar una instalación limpia de dependencias en cada major, preservando el lockfile hasta que `ng update` lo modifique:
-
-```bash
-cd frontend
-Remove-Item -Recurse -Force node_modules
-```
-
-> En PowerShell, ejecutar estas instrucciones solamente después de confirmar que no hay cambios locales no versionados dentro de `frontend/`.
-
-## Secuencia de actualización
-
-Actualizar un major a la vez. En cada paso usar la versión de Node compatible con ese major, instalar dependencias y ejecutar la migración:
-
-```bash
-npx ng update @angular/cli@^<major> @angular/core@^<major> --create-commits
-```
-
-La opción `--create-commits` permite aislar y revertir las migraciones generadas por el CLI. Revisar el resultado antes de continuar.
-
-| Tramo | Majors                 | Node recomendado durante el tramo | Objetivo                                                  |
-| ----- | ---------------------- | --------------------------------- | --------------------------------------------------------- |
-| A     | 11 → 12 → 13 → 14 → 15 | Node 14, luego 16                 | Salir de Angular 11 y estabilizar builders/configuración. |
-| B     | 15 → 16 → 17 → 18 → 19 | Node 16, luego 18/20              | Actualizar TypeScript y dependencias del ecosistema.      |
-| C     | 19 → 20 → 21 → 22      | Node 20, luego 22                 | Adoptar tooling actual y alcanzar Angular 22.             |
-
-Consultar el [Update Guide oficial](https://angular.dev/update-guide) para cada salto, seleccionando Windows y el nivel de complejidad apropiado.
-
-### Checklist por major
-
-1. Elegir la versión de Node compatible con el major de destino.
-2. Ejecutar `npm ci` si el lockfile sigue siendo válido; si la migración lo actualiza, ejecutar `npm install` y revisar el diff.
-3. Ejecutar `npx ng update @angular/cli@^<major> @angular/core@^<major> --create-commits`.
-4. Resolver errores de compilación y tipos sin usar `skipLibCheck` como solución permanente.
-5. Ejecutar pruebas y smoke tests.
-6. Construir cada configuración de deploy:
-
-   ```bash
-   npm run build-prd
-   ```
-
-7. Validar que `baseHref` y los archivos de entorno siguen apuntando a los paths correctos.
-8. Registrar cambios incompatibles, decisiones y pendientes en el PR.
-
-## Cambios específicos que requieren trabajo
-
-### RxJS
-
-El código usa `Observable.prototype.toPromise()` en varios servicios. Con RxJS 7 todavía puede funcionar, pero debe reemplazarse por `firstValueFrom()` o `lastValueFrom()` antes de evaluar RxJS 8.
-
-Ejemplo:
-
-```ts
-// Antes
-const response = await this.http.get(url).toPromise();
-
-// Después
-import { firstValueFrom } from "rxjs";
-
-const response = await firstValueFrom(this.http.get(url));
-```
-
-No cambiar semántica sin revisar el observable: para streams que no completan, `firstValueFrom` y `lastValueFrom` no son equivalentes.
-
-### Lint
-
-TSLint está discontinuado. Migrar a ESLint después de estabilizar Angular, usando `@angular-eslint`. Remover el builder `@angular-devkit/build-angular:tslint` de `angular.json` solo cuando `npm run lint` haya sido reemplazado y validado.
-
-### E2E
-
-Protractor está discontinuado. Reemplazarlo por Playwright o Cypress; Playwright es la recomendación para nuevos tests de navegador.
-
-Primero implementar escenarios críticos de login, ventas y facturación, y recién entonces remover Protractor.
-
-### Arquitectura Angular
-
-Los `NgModule` actuales siguen soportados. No es obligatorio migrar a standalone para llegar a Angular 22.
-
-La migración a standalone debe ser una iniciativa posterior y separada: primero actualizar, estabilizar y medir; después migrar pantallas o dominios progresivamente.
-
-### Dependencias de terceros
-
-Auditar antes del tramo C:
-
-- `@amcharts/amcharts4` y complementos.
-- `moment`.
-- Paquetes de exportación de archivos.
-- Tipos de Node/Jasmine/Karma.
-
-Confirmar peer dependencies para la combinación Angular, TypeScript y RxJS de cada major. No actualizar todas las librerías arbitrariamente en el mismo commit que Angular.
-
-### Navegadores y polyfills
-
-Angular 22 define soporte de navegadores mediante Baseline. Confirmar que los navegadores requeridos por clientes de Oilgroup estén dentro de la política vigente y revisar `src/polyfills.ts` antes de eliminar cualquier polyfill.
-
-## Docker
-
-El Dockerfile del frontend usa Node 14 para compatibilidad con Angular 11. Mantenerlo hasta que el proyecto complete los majors que requieren Node superior.
-
-Al alcanzar Angular 22, actualizar `docker/web/Dockerfile` a una imagen Node 22 compatible y validar:
-
-```bash
-docker compose build web
-docker compose up -d web
-```
-
-No cambiar Node 14 a Node 22 mientras el frontend siga en Angular 11: esa combinación no es compatible.
+1. Reducir los 1051 warnings de lint (`prefer-inject`, `prefer-standalone`, `prefer-on-push`, `eqeqeq`) y bajar `maxWarnings` en `angular.json`.
+2. Auditar dependencias de terceros (`@amcharts/amcharts4`, `moment`, exportación de archivos) y `src/polyfills.ts`.
+3. Migrar los `NgModule` a standalone de forma progresiva, una pantalla o dominio por vez.
 
 ## Criterios de aceptación
 
 La migración se considera completa cuando:
 
-- `ng version` muestra Angular CLI, Angular y TypeScript compatibles con Angular 22.
-- `npm run build-prd` finaliza correctamente.
-- Los tests unitarios y E2E de reemplazo pasan en CI.
-- Los flujos funcionales críticos pasan contra el backend local Dockerizado.
-- El Dockerfile web usa una versión de Node compatible con Angular 22.
-- TSLint y Protractor ya no forman parte del pipeline.
-- El lockfile está versionado y `npm ci` es reproducible.
+- `npm run build-prd` finaliza sin errores.
+- `npm run lint` pasa sin errores.
+- Los tests unitarios y E2E pasan en CI.
+- Los flujos de `MANUAL_REGRESSION_TESTS.md` pasan contra el backend local Dockerizado.
+- `docker compose build web` y `docker compose up -d web` funcionan, con el front en `http://localhost:4007`.
+- `npm ci` es reproducible con el lockfile versionado.
 
-## Estrategia de rollback
+## Rollback
 
-Si un major no puede estabilizarse:
-
-1. Volver al commit anterior generado por `ng update`.
-2. Restaurar `package.json` y `package-lock.json` del último commit verde.
-3. Usar la imagen Docker de Node correspondiente a ese major.
-4. Abrir un issue con el error, dependencia bloqueante, impacto y próximo paso.
-
-No continuar hacia el major siguiente con fallas conocidas en build, autenticación, ventas o exportaciones.
+Si una subentrega rompe el build o un flujo crítico, revertir su commit y continuar desde el último estado verde. No avanzar con fallas conocidas en autenticación, ventas, facturación o exportaciones.
