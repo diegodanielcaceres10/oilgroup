@@ -12,7 +12,7 @@ import { Subscription } from 'rxjs';
 
 import { Session } from '../../../_shared/models/session';
 import { PriceListRow } from '../../../_shared/models/article';
-import { Customer } from '../../../_shared/models/customer';
+import { Customer, CustomerRow } from '../../../_shared/models/customer';
 import { DialogForm } from '../../../_shared/models/dialog';
 import { SaleDraft } from '../../../_shared/models/sale';
 @Component({
@@ -39,7 +39,7 @@ export class SaleComponent implements OnInit, OnDestroy {
         payment: { status: false, import: "", method: "", ticket: "" },
         status: "Pendiente",
     }
-    customers: Customer[] = []
+    customers: CustomerRow[] = []
     articles: PriceListRow[] = []
     documents: string[] = ["Factura A", "Factura B"]
     conditions: string[] = ["IVA Responsable Inscripto", "IVA Responsable no Inscripto", "IVA no Responsable", "IVA Sujeto Exento", "Consumidor Final", "Responsable Monotributo", "Otro"]
@@ -186,7 +186,8 @@ export class SaleComponent implements OnInit, OnDestroy {
                 if (res.status == "success") {
                     this.customers = res.data
                     if (this.sale.customer && this.sale.customer.id > 0) {
-                        this.sale.customer = this.customers.find((i) => i.id == this.sale.customer.id) as Customer
+                        const customer = this.customers.find((i) => i.id == this.sale.customer.id)
+                        if (customer) this.sale.customer = customer
                     }
                 } else {
                     console.error("Response:", res.status)
@@ -401,7 +402,7 @@ export class SaleComponent implements OnInit, OnDestroy {
             if ((this.sale.articles && this.sale.articles.length > 0) || (this.sale.details && this.sale.details.length > 0)) {
                 this.path = 1
             }
-            if (this.sale.payment && this.sale.payment.import > 0) {
+            if (this.sale.payment && Number(this.sale.payment.import) > 0) {
                 this.path = 3
             }
             this.form = this.steps[this.path]
@@ -1147,7 +1148,7 @@ export class SaleComponent implements OnInit, OnDestroy {
 
     addDiscount(data: any) {
         try {
-            const subtotal = this.sale.total * data.discount / 100 * -1
+            const subtotal = Number(this.sale.total) * data.discount / 100 * -1
             const item = { concept: data.discount + "% OFF", subtotal: subtotal }
             this.sale.details.push(item)
             this.sale.total = (this.sale.total as number) + subtotal
@@ -1162,8 +1163,10 @@ export class SaleComponent implements OnInit, OnDestroy {
     addReplace(data: any) {
         try {
             data.stock = parseFloat(data.stock)
-            if (!this.sale.articles[data.index].replaces) this.sale.articles[data.index].replaces = []
-            this.sale.articles[data.index].replaces.push(data)
+            const article = this.sale.articles[data.index]
+            const replaces = article.replaces ?? []
+            replaces.push(data)
+            article.replaces = replaces
             this.sale.articles[data.index].stock -= data.stock
             if (this.createMode) sessionStorage.setItem("oilgroup-sale", JSON.stringify(this.sale))
             this.dialogs = []
@@ -1239,7 +1242,7 @@ export class SaleComponent implements OnInit, OnDestroy {
                 if (res.status == "success") {
                     setTimeout(() => {
                         this.editMode = false
-                        this.find(this.sale.id)
+                        if (this.sale.id !== undefined) this.find(this.sale.id)
                         this.HeaderService.showSuccess("Stock confirmado con exito")
                         this.dialogs = []
                     }, 100)
@@ -1288,7 +1291,7 @@ export class SaleComponent implements OnInit, OnDestroy {
             this.SaleService.billing({ sale: data }).then((res) => {
                 if (res.status == "success") {
                     setTimeout(() => {
-                        this.find(this.sale.id)
+                        if (this.sale.id !== undefined) this.find(this.sale.id)
                         this.HeaderService.showSuccess("Factura asociada con exito")
                         this.dialogs = []
                     }, 100)

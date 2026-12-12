@@ -57,6 +57,9 @@ export interface SaleArticle extends SaleReplace {
     units: number
     available: number
     subtotal: number
+    review?: boolean | number
+    deleted?: boolean | number
+    edit?: boolean
     replaces?: SaleReplace[]
 }
 
@@ -79,7 +82,7 @@ export interface SalePayment {
 export interface SaleDraft {
     id?: number
     user?: User
-    customer: Customer
+    customer: Pick<Customer, 'id' | 'fantasy_name'>
     items: SaleItem[]
     articles: SaleArticle[]
     details: SaleConcept[]
@@ -87,7 +90,9 @@ export interface SaleDraft {
     payment: SalePayment
     status: string
     billing?: boolean | number
-    document?: string
+    billing_date?: string | null
+    datetime?: string
+    document?: string | null
     ticket?: string
     description?: string
 }
