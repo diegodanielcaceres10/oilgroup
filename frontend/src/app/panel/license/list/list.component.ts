@@ -136,7 +136,7 @@ export class ListComponent implements OnInit {
         }
     }
 
-    uploadTicketDialogForm(data: LicenseRow) {
+    uploadTicketDialogForm(data: Pick<LicenseRow, 'id'>) {
         try {
             this.dialogs.push({
                 type: "form",
@@ -221,8 +221,8 @@ export class ListComponent implements OnInit {
             data.loading = true;
             this.LicenseService.getDollar().then((res) => {
                 data.coefficient = res;
-                data.coefficient_date = moment();
-                data.coefficient_validate = moment().add(this.priceCoefficientValidate, "hours");
+                data.coefficient_date = moment().toISOString();
+                data.coefficient_validate = moment().add(this.priceCoefficientValidate, "hours").toISOString();
                 data.calc = true;
                 data.loading = false;
                 setTimeout(() => {
@@ -242,7 +242,13 @@ export class ListComponent implements OnInit {
 
     setPrice(data: LicenseListRow) {
         try {
-            this.LicenseService.price({ license: data }).then((res) => {
+            const { id, coefficient, coefficient_date, coefficient_validate } = data
+            if (coefficient == null || !coefficient_date || !coefficient_validate) {
+                this.HeaderService.showError("Error al reservaar la cotización!");
+                this.dialogs.pop();
+                return
+            }
+            this.LicenseService.price({ license: { id, coefficient, coefficient_date, coefficient_validate } }).then((res) => {
                 if (res.status == "success") {
                     setTimeout(() => {
                         this.HeaderService.showSuccess("Cotización reservada con exito. Deberá adjuntar el comprobante durante las proximas " + this.priceCoefficientValidate + " horas");

@@ -20,8 +20,8 @@ export interface LicenseRow extends License {
 /** License row as rendered by the list, including temporary quote state. */
 export interface LicenseListRow extends Omit<LicenseRow, 'coefficient' | 'coefficient_date' | 'coefficient_validate'> {
     coefficient?: number | null
-    coefficient_date?: string | Moment | null
-    coefficient_validate?: string | Moment | null
+    coefficient_date?: string | null
+    coefficient_validate?: string | null
     calc?: boolean
     loading?: boolean
 }
@@ -85,5 +85,4 @@ export type LicenseRemoveResponse =
 export interface DollarQuote {
     blue?: { value_sell?: number }
 }
-import { Moment } from 'moment';
 
