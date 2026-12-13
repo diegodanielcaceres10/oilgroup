@@ -20,7 +20,7 @@ const routes: Routes = [
                 path: "clientes", canActivate: [LicenseAuthGuard], loadChildren: () => import("./customers/customers.module").then(m => m.CustomersModule),
             },
             {
-                path: "proveedores", canActivate: [LicenseAuthGuard], loadChildren: () => import("./providers/providers.module").then(m => m.ProvidersModule),
+                path: "proveedores", canActivate: [LicenseAuthGuard], loadChildren: () => import("./providers/providers.routes").then(m => m.providersRoutes),
             },
             {
                 path: "usuarios", canActivate: [LicenseAuthGuard], loadChildren: () => import("./users/users.routes").then(m => m.usersRoutes),

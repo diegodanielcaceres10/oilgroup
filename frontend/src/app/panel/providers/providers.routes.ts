@@ -1,5 +1,4 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { Routes } from '@angular/router';
 import { AdminAuthGuard } from '../../_shared/auth/admin-auth.guard';
 
 import { ProvidersComponent } from './providers.component';
@@ -8,7 +7,7 @@ import { BuyComponent } from './buy/buy.component';
 import { PaymentComponent } from './payment/payment.component';
 import { ProviderComponent } from './provider/provider.component';
 
-const routes: Routes = [
+export const providersRoutes: Routes = [
     {
         path: "", canActivate: [AdminAuthGuard], component: ProvidersComponent, children: [
             {
@@ -29,9 +28,3 @@ const routes: Routes = [
         ],
     },
 ];
-
-@NgModule({
-    imports: [RouterModule.forChild(routes)],
-    exports: [RouterModule]
-})
-export class ProvidersRoutingModule { }
