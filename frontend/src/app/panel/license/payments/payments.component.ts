@@ -4,16 +4,17 @@ import { LicenseService } from '../../../_shared/service/license.service';
 import { NavService } from '../../../_shared/service/nav.service';
 import { HeaderService } from '../../../_shared/service/header.service';
 import { LoadService } from '../../../_shared/service/load.service';
-import { Location } from '@angular/common';
+import { Location, CurrencyPipe, DatePipe, NgClass } from '@angular/common';
 import moment from 'moment';
 
 import { Dialog, DialogResult } from '../../../_shared/models/dialog';
 import { LicensePayment } from '../../../_shared/models/license';
+import { DialogModalComponent } from '../../../utils/dialog-modal/dialog-modal.component';
 @Component({
     selector: 'app-payments',
     templateUrl: './payments.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [CurrencyPipe, DatePipe, NgClass, DialogModalComponent]
 })
 export class PaymentsComponent implements OnInit {
 

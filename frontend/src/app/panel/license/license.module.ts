@@ -8,11 +8,13 @@ import { ListComponent } from './list/list.component';
 import { PaymentsComponent } from './payments/payments.component';
 
 @NgModule({
-    declarations: [LicenseComponent, ListComponent, PaymentsComponent],
     imports: [
         CommonModule,
         LicenseRoutingModule,
         UtilsModule,
+        LicenseComponent,
+        ListComponent,
+        PaymentsComponent,
     ]
 })
 export class LicenseModule { }
