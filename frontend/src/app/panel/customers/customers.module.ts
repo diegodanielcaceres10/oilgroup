@@ -12,17 +12,15 @@ import { CustomerComponent } from './customer/customer.component';
 
 
 @NgModule({
-    declarations: [
-        SalesComponent,
-        SaleComponent,
-        PaymentComponent,
-    ],
     imports: [
         CommonModule,
         CustomersRoutingModule,
         UtilsModule,
         CustomersComponent,
         ListComponent,
+        SalesComponent,
+        SaleComponent,
+        PaymentComponent,
         CustomerComponent,
     ]
 })
