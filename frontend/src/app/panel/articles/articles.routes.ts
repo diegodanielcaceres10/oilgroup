@@ -1,5 +1,4 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { Routes } from '@angular/router';
 import { AdminAuthGuard } from '../../_shared/auth/admin-auth.guard';
 
 import { ArticlesComponent } from './articles.component';
@@ -10,7 +9,7 @@ import { PricesComponent } from './prices/prices.component';
 import { StockComponent } from './stock/stock.component';
 import { ArticleComponent } from './article/article.component';
 
-const routes: Routes = [
+export const articlesRoutes: Routes = [
     {
         path: "", component: ArticlesComponent, children: [
             {
@@ -37,9 +36,3 @@ const routes: Routes = [
         ],
     },
 ];
-
-@NgModule({
-    imports: [RouterModule.forChild(routes)],
-    exports: [RouterModule]
-})
-export class ArticlesRoutingModule { }
