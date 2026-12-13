@@ -11,11 +11,8 @@ import { DialogModalComponent } from '../utils/dialog-modal/dialog-modal.compone
 
 @NgModule({
     declarations: [
-        FormComponent,
         HeaderComponent,
         NavComponent,
-        LoadComponent,
-        DialogModalComponent,
     ],
     exports: [
         FormComponent,
@@ -28,6 +25,9 @@ import { DialogModalComponent } from '../utils/dialog-modal/dialog-modal.compone
         CommonModule,
         FormsModule,
         ReactiveFormsModule,
+        FormComponent,
+        LoadComponent,
+        DialogModalComponent,
     ]
 })
 export class UtilsModule { }

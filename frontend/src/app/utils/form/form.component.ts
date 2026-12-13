@@ -1,12 +1,13 @@
 import { Component, OnInit, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
-import { Validators, UntypedFormGroup, UntypedFormControl, ValidatorFn } from '@angular/forms';
+import { NgClass } from '@angular/common';
+import { ReactiveFormsModule, Validators, UntypedFormGroup, UntypedFormControl, ValidatorFn } from '@angular/forms';
 import { DialogForm, FormField, FormSubmit } from '../../_shared/models/dialog';
 
 @Component({
     selector: 'app-form',
     templateUrl: './form.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [ReactiveFormsModule, NgClass]
 })
 export class FormComponent implements OnInit {
 

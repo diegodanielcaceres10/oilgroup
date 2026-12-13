@@ -1,11 +1,14 @@
+import { CurrencyPipe, NgClass } from '@angular/common';
 import { Component, OnInit, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { DialogResult } from '../../_shared/models/dialog';
+import { FormComponent } from '../form/form.component';
 
 @Component({
     selector: 'app-dialog-modal',
     templateUrl: './dialog-modal.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [FormsModule, NgClass, CurrencyPipe, FormComponent]
 })
 export class DialogModalComponent implements OnInit {
 

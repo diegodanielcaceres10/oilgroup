@@ -1,3 +1,4 @@
+import { NgClass } from '@angular/common';
 import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
 import { LoadService } from '../../_shared/service/load.service';
 
@@ -5,7 +6,7 @@ import { LoadService } from '../../_shared/service/load.service';
     selector: 'app-load',
     templateUrl: './load.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [NgClass]
 })
 export class LoadComponent implements OnInit {
 
