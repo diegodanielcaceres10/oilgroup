@@ -12,11 +12,6 @@ import { StockComponent } from './stock/stock.component';
 import { ArticleComponent } from './article/article.component';
 
 @NgModule({
-    declarations: [
-        CategoriesComponent,
-        PricesComponent,
-        StockComponent,
-    ],
     imports: [
         CommonModule,
         ArticlesRoutingModule,
@@ -24,6 +19,9 @@ import { ArticleComponent } from './article/article.component';
         ArticlesComponent,
         ListComponent,
         BrandsComponent,
+        CategoriesComponent,
+        PricesComponent,
+        StockComponent,
         ArticleComponent,
     ]
 })

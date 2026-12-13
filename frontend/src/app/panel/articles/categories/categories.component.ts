@@ -1,5 +1,5 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CategoryService } from '../../../_shared/service/category.service';
 import { NavService } from '../../../_shared/service/nav.service';
 import { HeaderService } from '../../../_shared/service/header.service';
@@ -8,12 +8,13 @@ import { Location } from '@angular/common';
 import { Category, CategoryUpdate } from '../../../_shared/models/category';
 import { Dialog, DialogForm, DialogResult } from '../../../_shared/models/dialog';
 import { Filter } from '../../../_shared/models/filter';
+import { DialogModalComponent } from '../../../utils/dialog-modal/dialog-modal.component';
 
 @Component({
     selector: 'app-categories',
     templateUrl: './categories.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [RouterLink, DialogModalComponent]
 })
 export class CategoriesComponent implements OnInit {
 

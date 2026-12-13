@@ -1,11 +1,11 @@
 import { Component, OnInit, ChangeDetectionStrategy, OnDestroy } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { AuthService } from '../../../_shared/service/auth.service';
 import { ArticleService } from '../../../_shared/service/article.service';
 import { NavService } from '../../../_shared/service/nav.service';
 import { HeaderService } from '../../../_shared/service/header.service';
 import { LoadService } from '../../../_shared/service/load.service';
-import { Location } from '@angular/common';
+import { Location, CurrencyPipe } from '@angular/common';
 import { HttpEventType } from '@angular/common/http';
 
 import { Subscription } from 'rxjs';
@@ -13,11 +13,12 @@ import { Filter } from '../../../_shared/models/filter';
 import { Dialog, DialogForm, DialogResult } from '../../../_shared/models/dialog';
 import { PriceRow } from '../../../_shared/models/article';
 import { Session } from '../../../_shared/models/session';
+import { DialogModalComponent } from '../../../utils/dialog-modal/dialog-modal.component';
 @Component({
     selector: 'app-prices',
     templateUrl: './prices.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [CurrencyPipe, RouterLink, DialogModalComponent]
 })
 export class PricesComponent implements OnInit, OnDestroy {
 

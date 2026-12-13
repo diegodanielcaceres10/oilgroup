@@ -1,5 +1,5 @@
 import { Component, OnInit, ChangeDetectionStrategy, OnDestroy } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { AuthService } from '../../../_shared/service/auth.service';
 import { ArticleService } from '../../../_shared/service/article.service';
 import { NavService } from '../../../_shared/service/nav.service';
@@ -13,11 +13,12 @@ import { ApiFilter, Filter } from '../../../_shared/models/filter';
 import { Dialog, DialogForm, DialogResult } from '../../../_shared/models/dialog';
 import { ArticleRow } from '../../../_shared/models/article';
 import { Session } from '../../../_shared/models/session';
+import { DialogModalComponent } from '../../../utils/dialog-modal/dialog-modal.component';
 @Component({
     selector: 'app-stock',
     templateUrl: './stock.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [RouterLink, DialogModalComponent]
 })
 export class StockComponent implements OnInit, OnDestroy {
 
