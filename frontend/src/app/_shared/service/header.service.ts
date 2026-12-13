@@ -1,8 +1,6 @@
-import { Injectable, Output, EventEmitter } from '@angular/core';
+import { Service, Output, EventEmitter } from '@angular/core';
 
-@Injectable({
-    providedIn: 'root'
-})
+@Service()
 export class HeaderService {
 
     @Output() showSuccessAlert = new EventEmitter<string>()

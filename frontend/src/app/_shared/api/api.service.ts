@@ -1,11 +1,9 @@
-import { Injectable } from '@angular/core';
+import { Service, inject } from '@angular/core';
 import { HttpClient, HttpEvent, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
-@Injectable({
-    providedIn: 'root'
-})
+@Service()
 export class ApiService {
 
     headers?: HttpHeaders;
@@ -16,12 +14,7 @@ export class ApiService {
      */
     public apiUrl: string = environment.apiUrl
 
-    /**
-     * Creates a new HttpApiService instance and initializes it.
-     */
-    constructor(
-        public httpClient: HttpClient,
-    ) { }
+    public httpClient = inject(HttpClient)
 
     public setToken(token: string, username: string) {
         this.headers = new HttpHeaders({ "Authorization": token, "username": username });

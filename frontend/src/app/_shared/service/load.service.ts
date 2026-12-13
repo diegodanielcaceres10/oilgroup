@@ -1,8 +1,6 @@
-import { Injectable, Output, EventEmitter } from '@angular/core';
+import { Service, Output, EventEmitter } from '@angular/core';
 
-@Injectable({
-    providedIn: 'root'
-})
+@Service()
 export class LoadService {
 
     @Output() changeStatus = new EventEmitter<boolean>()

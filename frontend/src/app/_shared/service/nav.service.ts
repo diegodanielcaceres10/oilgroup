@@ -1,9 +1,7 @@
-import { Injectable, Output, EventEmitter } from '@angular/core';
+import { Service, Output, EventEmitter } from '@angular/core';
 import { NavPage } from '../models/nav';
 
-@Injectable({
-    providedIn: 'root'
-})
+@Service()
 export class NavService {
 
     @Output() pageSelected = new EventEmitter<NavPage>()

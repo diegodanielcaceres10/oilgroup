@@ -1,22 +1,18 @@
-import { Injectable, EventEmitter } from '@angular/core';
+import { Service, EventEmitter, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { ApiService } from '../api/api.service';
 import { Credentials, LoginResponse, Session, TokenResponse } from '../models/session';
 
 import { lastValueFrom } from 'rxjs';
-@Injectable({
-    providedIn: 'root'
-})
+@Service()
 export class AuthService {
 
     progress = new EventEmitter<any>()
 
     public user: Session | null = null
 
-    constructor(
-        private Router: Router,
-        private api: ApiService,
-    ) { }
+    private Router = inject(Router)
+    private api = inject(ApiService)
 
     /**
      * logIn
