@@ -1,17 +1,13 @@
-import { Injectable } from '@angular/core';
+import { Service, inject } from '@angular/core';
 import { ApiService } from '../api/api.service';
 import { ApiResponse } from '../models/api';
 import { Metric, MetricExtend } from '../models/metric';
 
 import { lastValueFrom } from 'rxjs';
-@Injectable({
-    providedIn: 'root'
-})
+@Service()
 export class MetricService {
 
-    constructor(
-        private api: ApiService,
-    ) { }
+    private api = inject(ApiService)
 
     /**
      * getAll

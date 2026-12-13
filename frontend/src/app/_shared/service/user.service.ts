@@ -1,4 +1,4 @@
-import { Injectable, EventEmitter } from '@angular/core';
+import { Service, EventEmitter, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { ApiService } from '../api/api.service';
 import { ApiResponse } from '../models/api';
@@ -6,19 +6,15 @@ import { ApiFilter } from '../models/filter';
 import { UserDetail, UserKey, UserRow, UserUpdate, UserWrite } from '../models/user';
 
 import { lastValueFrom } from 'rxjs';
-@Injectable({
-    providedIn: 'root'
-})
+@Service()
 export class UserService {
 
     progress = new EventEmitter<any>()
 
     public user: UserRow | null = null
 
-    constructor(
-        private Router: Router,
-        private api: ApiService,
-    ) { }
+    private Router = inject(Router)
+    private api = inject(ApiService)
 
     /**
      * getAll
