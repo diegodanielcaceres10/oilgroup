@@ -1,18 +1,14 @@
-import { Injectable } from '@angular/core';
+import { Service, inject } from '@angular/core';
 import { UrlTree } from '@angular/router';
 import { Observable } from 'rxjs';
 import { Router } from '@angular/router';
 import { AuthService } from '../service/auth.service';
 
-@Injectable({
-    providedIn: 'root'
-})
+@Service()
 export class SystemGuard {
 
-    constructor(
-        private Router: Router,
-        private AuthService: AuthService,
-    ) { }
+    private Router = inject(Router);
+    private AuthService = inject(AuthService);
 
     canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
         return this.checkUserisSystemAdminLoggedIn();

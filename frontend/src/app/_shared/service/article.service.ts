@@ -1,22 +1,18 @@
-import { Injectable, Output, EventEmitter } from '@angular/core';
+import { Service, Output, EventEmitter, inject } from '@angular/core';
 import { ApiService } from '../api/api.service';
 import { ApiResponse } from '../models/api';
 import { ArticleDetail, ArticleRow, ArticleUpdate, ArticleWrite, MeasureAdd, MeasureDelete, MeasureUpdate, PriceListRow, PriceRow, PriceUpdate, StockAdjustment } from '../models/article';
 import { ApiFilter } from '../models/filter';
 
 import { lastValueFrom } from 'rxjs';
-@Injectable({
-    providedIn: 'root'
-})
+@Service()
 export class ArticleService {
 
     @Output() progressPrices = new EventEmitter<any>()
     @Output() progressStock = new EventEmitter<any>()
     @Output() progressSales = new EventEmitter<any>()
 
-    constructor(
-        private api: ApiService,
-    ) { }
+    private api = inject(ApiService)
 
     /**
      * getAll
