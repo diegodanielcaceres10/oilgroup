@@ -1,19 +1,15 @@
-import { Injectable, EventEmitter } from '@angular/core';
+import { Service, EventEmitter, inject } from '@angular/core';
 import { ApiService } from '../api/api.service';
 
 import { lastValueFrom } from 'rxjs';
 import { ApiResponse } from '../models/api';
 import { SaleDetail, SaleDraft, SaleFilter, SaleRow } from '../models/sale';
-@Injectable({
-    providedIn: 'root'
-})
+@Service()
 export class SaleService {
 
     progress = new EventEmitter<unknown>()
 
-    constructor(
-        private api: ApiService,
-    ) { }
+    private api = inject(ApiService)
 
     /**
      * getAll

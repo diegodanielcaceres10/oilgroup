@@ -1,18 +1,14 @@
-import { Injectable } from '@angular/core';
+import { Service, inject } from '@angular/core';
 import { ApiService } from '../api/api.service';
 import { ApiResponse } from '../models/api';
 import { ApiFilter } from '../models/filter';
 import { ProviderDetail, ProviderRow, ProviderUpdate, ProviderWrite } from '../models/provider';
 
 import { lastValueFrom } from 'rxjs';
-@Injectable({
-    providedIn: 'root'
-})
+@Service()
 export class ProviderService {
 
-    constructor(
-        private api: ApiService,
-    ) { }
+    private api = inject(ApiService)
 
     /**
      * getAll
