@@ -10,10 +10,6 @@ import { LoadComponent } from '../utils/load/load.component';
 import { DialogModalComponent } from '../utils/dialog-modal/dialog-modal.component';
 
 @NgModule({
-    declarations: [
-        HeaderComponent,
-        NavComponent,
-    ],
     exports: [
         FormComponent,
         HeaderComponent,
@@ -26,6 +22,8 @@ import { DialogModalComponent } from '../utils/dialog-modal/dialog-modal.compone
         FormsModule,
         ReactiveFormsModule,
         FormComponent,
+        HeaderComponent,
+        NavComponent,
         LoadComponent,
         DialogModalComponent,
     ]

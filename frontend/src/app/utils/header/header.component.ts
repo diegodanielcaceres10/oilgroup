@@ -19,8 +19,7 @@ import { Session } from '../../_shared/models/session';
             ])
         ]),
     ],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    changeDetection: ChangeDetectionStrategy.Eager
 })
 export class HeaderComponent implements OnInit {
 

@@ -1,3 +1,4 @@
+import { NgClass } from '@angular/common';
 import { Component, OnInit, ViewChild, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../_shared/service/auth.service';
@@ -10,7 +11,7 @@ import { NavItem } from '../../_shared/models/nav';
     selector: 'app-nav',
     templateUrl: './nav.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [NgClass]
 })
 export class NavComponent implements OnInit {
 
