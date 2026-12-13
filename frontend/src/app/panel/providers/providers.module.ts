@@ -10,16 +10,14 @@ import { PaymentComponent } from './payment/payment.component';
 import { ProviderComponent } from './provider/provider.component';
 
 @NgModule({
-    declarations: [
-        BuyComponent,
-        PaymentComponent,
-    ],
     imports: [
         CommonModule,
         ProvidersRoutingModule,
         UtilsModule,
         ProvidersComponent,
         ListComponent,
+        BuyComponent,
+        PaymentComponent,
         ProviderComponent,
     ]
 })
