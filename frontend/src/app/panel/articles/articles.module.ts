@@ -13,18 +13,18 @@ import { ArticleComponent } from './article/article.component';
 
 @NgModule({
     declarations: [
-        ArticlesComponent,
-        ListComponent,
-        BrandsComponent,
         CategoriesComponent,
         PricesComponent,
         StockComponent,
-        ArticleComponent,
     ],
     imports: [
         CommonModule,
         ArticlesRoutingModule,
         UtilsModule,
+        ArticlesComponent,
+        ListComponent,
+        BrandsComponent,
+        ArticleComponent,
     ]
 })
 export class ArticlesModule { }

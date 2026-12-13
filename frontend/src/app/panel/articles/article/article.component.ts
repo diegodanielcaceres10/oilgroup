@@ -1,5 +1,5 @@
 import { Component, OnInit, ChangeDetectionStrategy, OnDestroy } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ArticleService } from '../../../_shared/service/article.service';
 import { BrandService } from '../../../_shared/service/brand.service';
 import { ProviderService } from '../../../_shared/service/provider.service';
@@ -7,7 +7,7 @@ import { CategoryService } from '../../../_shared/service/category.service';
 import { NavService } from '../../../_shared/service/nav.service';
 import { HeaderService } from '../../../_shared/service/header.service';
 import { LoadService } from '../../../_shared/service/load.service';
-import { Location } from '@angular/common';
+import { Location, CurrencyPipe, DatePipe, NgClass } from '@angular/common';
 import { HttpEventType } from '@angular/common/http';
 
 /* AM Charts */
@@ -22,11 +22,13 @@ import { ArticleProfitability } from '../../../_shared/models/article';
 import { Brand } from '../../../_shared/models/brand';
 import { Category } from '../../../_shared/models/category';
 import { Provider } from '../../../_shared/models/provider';
+import { DialogModalComponent } from '../../../utils/dialog-modal/dialog-modal.component';
+import { FormComponent } from '../../../utils/form/form.component';
 @Component({
     selector: 'app-article',
     templateUrl: './article.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [CurrencyPipe, DatePipe, NgClass, RouterLink, DialogModalComponent, FormComponent]
 })
 export class ArticleComponent implements OnInit, OnDestroy {
 
