@@ -11,16 +11,16 @@ import { ProviderComponent } from './provider/provider.component';
 
 @NgModule({
     declarations: [
-        ProvidersComponent,
-        ListComponent,
         BuyComponent,
         PaymentComponent,
-        ProviderComponent,
     ],
     imports: [
         CommonModule,
         ProvidersRoutingModule,
         UtilsModule,
+        ProvidersComponent,
+        ListComponent,
+        ProviderComponent,
     ]
 })
 export class ProvidersModule { }

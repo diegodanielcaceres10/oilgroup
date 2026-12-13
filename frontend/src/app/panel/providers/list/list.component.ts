@@ -1,19 +1,20 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ProviderService } from '../../../_shared/service/provider.service';
 import { NavService } from '../../../_shared/service/nav.service';
 import { HeaderService } from '../../../_shared/service/header.service';
 import { LoadService } from '../../../_shared/service/load.service';
-import { Location } from '@angular/common';
+import { Location, CurrencyPipe, NgClass } from '@angular/common';
 
 import { Dialog, DialogResult } from '../../../_shared/models/dialog';
 import { Filter } from '../../../_shared/models/filter';
 import { ProviderRow } from '../../../_shared/models/provider';
+import { DialogModalComponent } from '../../../utils/dialog-modal/dialog-modal.component';
 @Component({
     selector: 'app-list',
     templateUrl: './list.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [CurrencyPipe, NgClass, RouterLink, DialogModalComponent]
 })
 export class ListComponent implements OnInit {
 

@@ -1,18 +1,20 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ProviderService } from '../../../_shared/service/provider.service';
 import { NavService } from '../../../_shared/service/nav.service';
 import { HeaderService } from '../../../_shared/service/header.service';
 import { LoadService } from '../../../_shared/service/load.service';
-import { Location } from '@angular/common';
+import { Location, CurrencyPipe, DatePipe, NgClass } from '@angular/common';
 
 import { Dialog, DialogForm, DialogResult } from '../../../_shared/models/dialog';
 import { ProviderUpdate, ProviderWrite } from '../../../_shared/models/provider';
+import { DialogModalComponent } from '../../../utils/dialog-modal/dialog-modal.component';
+import { FormComponent } from '../../../utils/form/form.component';
 @Component({
     selector: 'app-provider',
     templateUrl: './provider.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [CurrencyPipe, DatePipe, NgClass, RouterLink, DialogModalComponent, FormComponent]
 })
 export class ProviderComponent implements OnInit {
 
