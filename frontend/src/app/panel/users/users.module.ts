@@ -8,15 +8,13 @@ import { ListComponent } from './list/list.component';
 import { UserComponent } from './user/user.component';
 
 @NgModule({
-    declarations: [
-        UsersComponent,
-        ListComponent,
-        UserComponent,
-    ],
     imports: [
         CommonModule,
         UsersRoutingModule,
         UtilsModule,
+        UsersComponent,
+        ListComponent,
+        UserComponent,
     ]
 })
 export class UsersModule { }
