@@ -1,4 +1,5 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 import { NavService } from '../../_shared/service/nav.service';
 import { LoadService } from '../../_shared/service/load.service';
 
@@ -6,7 +7,7 @@ import { LoadService } from '../../_shared/service/load.service';
     selector: 'app-customers',
     templateUrl: './customers.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [RouterOutlet]
 })
 export class CustomersComponent implements OnInit {
 
