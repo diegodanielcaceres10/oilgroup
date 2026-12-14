@@ -10,7 +10,7 @@ const routes: Routes = [
         path: "login", canActivate: [NoAuthGuard], component: LoginComponent,
     },
     {
-        path: "panel", canActivate: [AuthGuard], loadChildren: () => import("./panel/panel.module").then(m => m.PanelModule),
+        path: "panel", canActivate: [AuthGuard], loadChildren: () => import("./panel/panel.routes").then(m => m.panelRoutes),
     },
     { path: "**", redirectTo: "login", pathMatch: "full" }
 ];

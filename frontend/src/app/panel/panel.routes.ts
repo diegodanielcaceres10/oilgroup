@@ -1,5 +1,4 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { Routes } from '@angular/router';
 import { LicenseAuthGuard } from '../_shared/auth/license-auth.guard';
 import { SuperAdminAuthGuard } from '../_shared/auth/super-admin-auth.guard';
 
@@ -7,7 +6,7 @@ import { PanelComponent } from './panel.component';
 import { HomeComponent } from './home/home.component';
 import { ReportComponent } from './home/report.component';
 
-const routes: Routes = [
+export const panelRoutes: Routes = [
     {
         path: "", component: PanelComponent, children: [
             {
@@ -37,9 +36,3 @@ const routes: Routes = [
         ],
     },
 ];
-
-@NgModule({
-    imports: [RouterModule.forChild(routes)],
-    exports: [RouterModule]
-})
-export class PanelRoutingModule { }
