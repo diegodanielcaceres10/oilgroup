@@ -1,14 +1,17 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { NgClass } from '@angular/common';
 import { Router } from '@angular/router';
 import { AuthService } from '../_shared/service/auth.service';
 import { LoadService } from '../_shared/service/load.service';
 import { DialogForm, DialogResult } from '../_shared/models/dialog';
+import { FormComponent } from '../utils/form/form.component';
+import { LoadComponent } from '../utils/load/load.component';
 
 @Component({
     selector: 'app-login',
     templateUrl: './login.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [NgClass, FormComponent, LoadComponent]
 })
 export class LoginComponent implements OnInit {
 

@@ -16,15 +16,13 @@ import { registerLocaleData } from '@angular/common';
 registerLocaleData(localeEsAr);
 
 @NgModule({
-    declarations: [
-        AppComponent,
-        LoginComponent,
-    ],
     imports: [
         BrowserModule,
         AppRoutingModule,
         BrowserAnimationsModule,
         UtilsModule,
+        AppComponent,
+        LoginComponent,
     ],
     providers: [
         { provide: LOCALE_ID, useValue: 'es-AR' },

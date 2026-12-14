@@ -1,4 +1,5 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 import { LoadService } from './_shared/service/load.service';
 import { environment } from 'src/environments/environment';
 
@@ -6,7 +7,7 @@ import { environment } from 'src/environments/environment';
     selector: 'app-root',
     templateUrl: './app.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [RouterOutlet]
 })
 export class AppComponent implements OnInit {
 
