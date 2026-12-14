@@ -3,6 +3,8 @@ const eslint = require("@eslint/js");
 const { defineConfig } = require("eslint/config");
 const tseslint = require("typescript-eslint");
 const angular = require("angular-eslint");
+const fs = require("node:fs");
+const path = require("node:path");
 
 // Baseline: rules that still have violations are reported as warnings. The lint
 // target fails when the total number of warnings grows (see "maxWarnings" in
@@ -24,6 +26,64 @@ const baselineTemplate = {
   "@angular-eslint/template/label-has-associated-control": "warn",
   "@angular-eslint/template/elements-content": "warn",
 };
+
+const appDir = path.join(__dirname, "src/app");
+
+const listFolders = (relativeDir) => {
+  const absoluteDir = path.join(appDir, relativeDir);
+  if (!fs.existsSync(absoluteDir)) {
+    return [];
+  }
+  return fs
+    .readdirSync(absoluteDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name);
+};
+
+// Import boundaries: features -> core and shared, shared -> core, and core
+// depends on neither shared nor features. A feature never imports another
+// feature. The legacy folder names (_shared, utils, login, panel/*) stay listed
+// until the feature-based structure (core, shared, features) is in place.
+const sharedFolders = ["shared", "_shared", "utils"];
+const featureRoots = [
+  { name: "login", dir: "login" },
+  ...listFolders("panel").map((name) => ({ name, dir: `panel/${name}` })),
+  ...listFolders("features").map((name) => ({ name, dir: `features/${name}` })),
+];
+const featureNames = featureRoots.map((feature) => feature.name);
+
+const restrictImportsOf = (folders, message) => ({
+  rules: {
+    "no-restricted-imports": [
+      "error",
+      { patterns: [{ group: folders.map((folder) => `**/${folder}/**`), message }] },
+    ],
+  },
+});
+
+const boundaryRules = [
+  {
+    files: ["src/app/core/**/*.ts"],
+    ...restrictImportsOf(
+      [...sharedFolders, "features", ...featureNames],
+      "core must not import from shared or features.",
+    ),
+  },
+  {
+    files: sharedFolders.map((folder) => `src/app/${folder}/**/*.ts`),
+    ...restrictImportsOf(
+      ["features", ...featureNames],
+      "shared must not import from features.",
+    ),
+  },
+  ...featureRoots.map((feature) => ({
+    files: [`src/app/${feature.dir}/**/*.ts`],
+    ...restrictImportsOf(
+      featureNames.filter((name) => name !== feature.name),
+      "A feature must not import from another feature.",
+    ),
+  })),
+];
 
 module.exports = defineConfig([
   {
@@ -55,6 +115,7 @@ module.exports = defineConfig([
       ...baselineTs,
     },
   },
+  ...boundaryRules,
   {
     files: ["**/*.html"],
     extends: [
