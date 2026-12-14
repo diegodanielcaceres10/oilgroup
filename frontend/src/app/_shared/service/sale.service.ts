@@ -1,5 +1,5 @@
 import { Service, EventEmitter, inject } from '@angular/core';
-import { ApiService } from '../api/api.service';
+import { ApiService } from '../../core/api/api.service';
 
 import { lastValueFrom } from 'rxjs';
 import { ApiResponse } from '../models/api';

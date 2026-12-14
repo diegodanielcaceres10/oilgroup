@@ -1,5 +1,5 @@
 import { Service, Output, EventEmitter, inject } from '@angular/core';
-import { ApiService } from '../api/api.service';
+import { ApiService } from '../../core/api/api.service';
 import { ApiResponse } from '../models/api';
 import { ArticleDetail, ArticleRow, ArticleUpdate, ArticleWrite, MeasureAdd, MeasureDelete, MeasureUpdate, PriceListRow, PriceRow, PriceUpdate, StockAdjustment } from '../models/article';
 import { ApiFilter } from '../models/filter';
