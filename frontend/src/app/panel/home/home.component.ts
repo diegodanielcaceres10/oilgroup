@@ -1,4 +1,5 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { AuthService } from '../../_shared/service/auth.service';
 import { MetricService } from '../../_shared/service/metric.service';
 import { NavService } from '../../_shared/service/nav.service';
@@ -17,7 +18,7 @@ import { Session } from '../../_shared/models/session';
     selector: 'app-home',
     templateUrl: './home.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [RouterLink]
 })
 export class HomeComponent implements OnInit {
 

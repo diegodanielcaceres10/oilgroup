@@ -8,15 +8,13 @@ import { HomeComponent } from './home/home.component';
 import { ReportComponent } from './home/report.component';
 
 @NgModule({
-    declarations: [
-        PanelComponent,
-        HomeComponent,
-        ReportComponent,
-    ],
     imports: [
         CommonModule,
         PanelRoutingModule,
         UtilsModule,
+        PanelComponent,
+        HomeComponent,
+        ReportComponent,
     ]
 })
 export class PanelModule { }

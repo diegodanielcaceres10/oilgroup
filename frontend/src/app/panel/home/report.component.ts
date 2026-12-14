@@ -1,21 +1,22 @@
 import { Component, OnInit, ChangeDetectionStrategy, OnDestroy } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ReportService } from '../../_shared/service/report.service';
 import { NavService } from '../../_shared/service/nav.service';
 import { HeaderService } from '../../_shared/service/header.service';
 import { LoadService } from '../../_shared/service/load.service';
-import { Location } from '@angular/common';
+import { Location, CurrencyPipe, DatePipe, NgClass } from '@angular/common';
 import moment from 'moment';
 import { HttpEventType } from '@angular/common/http';
 
 import { Subscription } from 'rxjs';
 import { Dialog, DialogResult } from '../../_shared/models/dialog';
 import { Filter } from '../../_shared/models/filter';
+import { DialogModalComponent } from '../../utils/dialog-modal/dialog-modal.component';
 @Component({
     selector: 'app-report',
     templateUrl: './report.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [CurrencyPipe, DatePipe, NgClass, RouterLink, DialogModalComponent]
 })
 export class ReportComponent implements OnInit, OnDestroy {
 
