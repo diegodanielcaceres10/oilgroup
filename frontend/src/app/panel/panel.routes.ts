@@ -3,14 +3,12 @@ import { LicenseAuthGuard } from '../_shared/auth/license-auth.guard';
 import { SuperAdminAuthGuard } from '../_shared/auth/super-admin-auth.guard';
 
 import { PanelComponent } from './panel.component';
-import { HomeComponent } from './home/home.component';
-import { ReportComponent } from './home/report.component';
 
 export const panelRoutes: Routes = [
     {
         path: "", component: PanelComponent, children: [
             {
-                path: "", component: HomeComponent,
+                path: "", loadComponent: () => import("./home/home.component").then(m => m.HomeComponent),
             },
             {
                 path: "articulos", canActivate: [LicenseAuthGuard], loadChildren: () => import("./articles/articles.routes").then(m => m.articlesRoutes),
@@ -28,10 +26,10 @@ export const panelRoutes: Routes = [
                 path: "licencia", loadChildren: () => import("./license/license.routes").then(m => m.licenseRoutes),
             },
             {
-                path: "reporte/pagos/:page", canActivate: [LicenseAuthGuard, SuperAdminAuthGuard], component: ReportComponent,
+                path: "reporte/pagos/:page", canActivate: [LicenseAuthGuard, SuperAdminAuthGuard], loadComponent: () => import("./home/report.component").then(m => m.ReportComponent),
             },
             {
-                path: "reporte/actividades/:page", canActivate: [LicenseAuthGuard, SuperAdminAuthGuard], component: ReportComponent,
+                path: "reporte/actividades/:page", canActivate: [LicenseAuthGuard, SuperAdminAuthGuard], loadComponent: () => import("./home/report.component").then(m => m.ReportComponent),
             },
         ],
     },
