@@ -9,7 +9,8 @@ import { Location } from '@angular/common';
 import { HttpEventType } from '@angular/common/http';
 
 import { Subscription } from 'rxjs';
-import { ApiFilter, Filter } from '../../../shared/models/filter.model';
+import { ApiFilter } from '../../../core/api/api.model';
+import { Filter } from '../../../shared/models/filter.model';
 import { Dialog, DialogForm, DialogResult } from '../../../shared/models/dialog.model';
 import { ArticleRow } from '../../../_shared/models/article.model';
 import { Session } from '../../../core/auth/session.model';

@@ -1,16 +1,5 @@
 import { FormField } from './dialog.model';
 
-/** Filter as the backend reads it: name, parent, type, value, id, nameValue and searchFields. */
-export interface ApiFilter {
-    name: string
-    parent?: string | null
-    type?: string
-    value?: any
-    id?: string
-    nameValue?: string
-    searchFields?: string[]
-}
-
 /** Filter shown in the UI: it is also rendered as a form field. */
 interface FilterBase extends FormField {
     parent?: string
