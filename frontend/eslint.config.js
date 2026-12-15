@@ -56,7 +56,7 @@ const restrictImportsOf = (folders, message) => ({
   rules: {
     "no-restricted-imports": [
       "error",
-      { patterns: [{ group: folders.map((folder) => `**/${folder}/**`), message }] },
+      { patterns: [{ group: [...new Set(folders)].map((folder) => `**/${folder}/**`), message }] },
     ],
   },
 });

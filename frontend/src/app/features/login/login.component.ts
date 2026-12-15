@@ -1,11 +1,11 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { Router } from '@angular/router';
-import { AuthService } from '../core/auth/auth.service';
-import { LoadService } from '../shared/services/load.service';
-import { DialogForm, DialogResult } from '../shared/models/dialog.model';
-import { FormComponent } from '../shared/ui/form/form.component';
-import { LoadComponent } from '../shared/ui/load/load.component';
+import { AuthService } from '../../core/auth/auth.service';
+import { LoadService } from '../../shared/services/load.service';
+import { DialogForm, DialogResult } from '../../shared/models/dialog.model';
+import { FormComponent } from '../../shared/ui/form/form.component';
+import { LoadComponent } from '../../shared/ui/load/load.component';
 
 @Component({
     selector: 'app-login',
