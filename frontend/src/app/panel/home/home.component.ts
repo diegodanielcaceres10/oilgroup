@@ -1,6 +1,6 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AuthService } from '../../_shared/service/auth.service';
+import { AuthService } from '../../core/auth/auth.service';
 import { MetricService } from '../../_shared/service/metric.service';
 import { NavService } from '../../_shared/service/nav.service';
 import { HeaderService } from '../../_shared/service/header.service';
@@ -13,7 +13,7 @@ import am4themes_animated from "@amcharts/amcharts4/themes/animated";
 import am4themes_dataviz from "@amcharts/amcharts4/themes/dataviz";
 
 import { Metric, MetricExtend, MetricTotal, MetricTypeTotal } from '../../_shared/models/metric';
-import { Session } from '../../_shared/models/session';
+import { Session } from '../../core/auth/session.model';
 @Component({
     selector: 'app-home',
     templateUrl: './home.component.html',

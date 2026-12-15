@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { AdminAuthGuard } from '../../_shared/auth/admin-auth.guard';
+import { AdminAuthGuard } from '../../core/auth/admin-auth.guard';
 
 import { ProvidersComponent } from './providers.component';
 import { ListComponent } from './list/list.component';

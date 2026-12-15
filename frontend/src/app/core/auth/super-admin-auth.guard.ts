@@ -2,23 +2,23 @@ import { Service, inject } from '@angular/core';
 import { UrlTree } from '@angular/router';
 import { Observable } from 'rxjs';
 import { Router } from '@angular/router';
-import { AuthService } from '../service/auth.service';
+import { AuthService } from './auth.service';
 
 @Service()
-export class LicenseAuthGuard {
+export class SuperAdminAuthGuard {
 
     private Router = inject(Router);
     private AuthService = inject(AuthService);
 
     canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-        return this.checkUserIsLicenseActive();
+        return this.checkUserisSuperAdminLoggedIn();
     }
 
-    async checkUserIsLicenseActive() {
-        if (this.AuthService.isLicenseActive()) {
+    checkUserisSuperAdminLoggedIn() {
+        if (this.AuthService.isSuperAdminLoggedIn()) {
             return true;
         }
-        this.Router.navigateByUrl('panel');
+        this.Router.navigateByUrl('login');
         return false;
     }
 

@@ -1,7 +1,7 @@
 import { Service, EventEmitter, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { ApiService } from '../../core/api/api.service';
-import { Credentials, LoginResponse, Session, TokenResponse } from '../models/session';
+import { ApiService } from '../api/api.service';
+import { Credentials, LoginResponse, Session, TokenResponse } from './session.model';
 
 import { lastValueFrom } from 'rxjs';
 @Service()

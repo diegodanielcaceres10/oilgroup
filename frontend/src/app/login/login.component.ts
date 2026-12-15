@@ -1,7 +1,7 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { Router } from '@angular/router';
-import { AuthService } from '../_shared/service/auth.service';
+import { AuthService } from '../core/auth/auth.service';
 import { LoadService } from '../_shared/service/load.service';
 import { DialogForm, DialogResult } from '../_shared/models/dialog';
 import { FormComponent } from '../utils/form/form.component';

@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
-import { LicenseAuthGuard } from '../_shared/auth/license-auth.guard';
-import { SuperAdminAuthGuard } from '../_shared/auth/super-admin-auth.guard';
+import { LicenseAuthGuard } from '../core/auth/license-auth.guard';
+import { SuperAdminAuthGuard } from '../core/auth/super-admin-auth.guard';
 
 import { PanelComponent } from './panel.component';
 

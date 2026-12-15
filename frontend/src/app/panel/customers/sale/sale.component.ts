@@ -1,6 +1,6 @@
 import { Component, OnInit, ChangeDetectionStrategy, OnDestroy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { AuthService } from '../../../_shared/service/auth.service';
+import { AuthService } from '../../../core/auth/auth.service';
 import { SaleService } from '../../../_shared/service/sale.service';
 import { CustomerService } from '../../../_shared/service/customer.service';
 import { ArticleService } from '../../../_shared/service/article.service';
@@ -10,7 +10,7 @@ import { LoadService } from '../../../_shared/service/load.service';
 import { Location, CurrencyPipe, DatePipe, NgClass } from '@angular/common';
 import { Subscription } from 'rxjs';
 
-import { Session } from '../../../_shared/models/session';
+import { Session } from '../../../core/auth/session.model';
 import { PriceListRow } from '../../../_shared/models/article';
 import { Customer, CustomerRow } from '../../../_shared/models/customer';
 import { DialogForm } from '../../../_shared/models/dialog';

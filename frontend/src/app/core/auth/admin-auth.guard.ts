@@ -2,21 +2,20 @@ import { Service, inject } from '@angular/core';
 import { UrlTree } from '@angular/router';
 import { Observable } from 'rxjs';
 import { Router } from '@angular/router';
-import { AuthService } from '../service/auth.service';
+import { AuthService } from './auth.service';
 
 @Service()
-export class AuthGuard {
+export class AdminAuthGuard {
 
     private Router = inject(Router);
     private AuthService = inject(AuthService);
 
     canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-        return this.checkUserIsLoggedIn();
+        return this.checkUserisAdminLoggedIn();
     }
 
-    async checkUserIsLoggedIn() {
-        const auth = await this.AuthService.isLoggedIn();
-        if (auth) {
+    checkUserisAdminLoggedIn() {
+        if (this.AuthService.isAdminLoggedIn()) {
             return true;
         }
         this.Router.navigateByUrl('login');

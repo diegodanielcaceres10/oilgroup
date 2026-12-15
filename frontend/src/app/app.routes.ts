@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
-import { AuthGuard } from './_shared/auth/auth.guard';
-import { NoAuthGuard } from './_shared/auth/no-auth.guard';
+import { AuthGuard } from './core/auth/auth.guard';
+import { NoAuthGuard } from './core/auth/no-auth.guard';
 
 export const appRoutes: Routes = [
     {

@@ -1,6 +1,6 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { AuthService } from '../../../_shared/service/auth.service';
+import { AuthService } from '../../../core/auth/auth.service';
 import { CustomerPaymentService } from '../../../_shared/service/customer_payment.service';
 import { CustomerService } from '../../../_shared/service/customer.service';
 import { NavService } from '../../../_shared/service/nav.service';
@@ -10,7 +10,7 @@ import { Location, CurrencyPipe, DatePipe } from '@angular/common';
 
 import { Dialog, DialogForm, DialogResult } from '../../../_shared/models/dialog';
 import { CustomerRow } from '../../../_shared/models/customer';
-import { Session } from '../../../_shared/models/session';
+import { Session } from '../../../core/auth/session.model';
 import { DialogModalComponent } from '../../../utils/dialog-modal/dialog-modal.component';
 import { FormComponent } from '../../../utils/form/form.component';
 @Component({

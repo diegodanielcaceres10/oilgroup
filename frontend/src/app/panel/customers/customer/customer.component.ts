@@ -1,6 +1,6 @@
 import { Component, OnInit, ChangeDetectionStrategy, OnDestroy } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { AuthService } from '../../../_shared/service/auth.service';
+import { AuthService } from '../../../core/auth/auth.service';
 import { CustomerService } from '../../../_shared/service/customer.service';
 import { UserService } from '../../../_shared/service/user.service';
 import { NavService } from '../../../_shared/service/nav.service';
@@ -13,7 +13,7 @@ import { Subscription } from 'rxjs';
 import { Dialog, DialogForm, DialogResult } from '../../../_shared/models/dialog';
 import { CustomerMovement, CustomerUpdate, CustomerWrite } from '../../../_shared/models/customer';
 import { User } from '../../../_shared/models/user';
-import { Session } from '../../../_shared/models/session';
+import { Session } from '../../../core/auth/session.model';
 import { DialogModalComponent } from '../../../utils/dialog-modal/dialog-modal.component';
 import { FormComponent } from '../../../utils/form/form.component';
 @Component({

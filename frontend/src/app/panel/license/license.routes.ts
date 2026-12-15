@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
-import { SuperAdminAuthGuard } from '../../_shared/auth/super-admin-auth.guard';
-import { SystemGuard } from '../../_shared/auth/system.guard';
+import { SuperAdminAuthGuard } from '../../core/auth/super-admin-auth.guard';
+import { SystemGuard } from '../../core/auth/system.guard';
 
 import { LicenseComponent } from './license.component';
 import { ListComponent } from './list/list.component';

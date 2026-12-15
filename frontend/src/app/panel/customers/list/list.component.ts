@@ -1,6 +1,6 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { AuthService } from '../../../_shared/service/auth.service';
+import { AuthService } from '../../../core/auth/auth.service';
 import { CustomerService } from '../../../_shared/service/customer.service';
 import { NavService } from '../../../_shared/service/nav.service';
 import { HeaderService } from '../../../_shared/service/header.service';
@@ -10,7 +10,7 @@ import { Location, CurrencyPipe, NgClass } from '@angular/common';
 import { ApiFilter, Filter } from '../../../_shared/models/filter';
 import { Dialog, DialogResult } from '../../../_shared/models/dialog';
 import { CustomerRow } from '../../../_shared/models/customer';
-import { Session } from '../../../_shared/models/session';
+import { Session } from '../../../core/auth/session.model';
 import { DialogModalComponent } from '../../../utils/dialog-modal/dialog-modal.component';
 @Component({
     selector: 'app-list',

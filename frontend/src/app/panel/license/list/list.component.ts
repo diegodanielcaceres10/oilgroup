@@ -1,6 +1,6 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { AuthService } from '../../../_shared/service/auth.service';
+import { AuthService } from '../../../core/auth/auth.service';
 import { LicenseService } from '../../../_shared/service/license.service';
 import { NavService } from '../../../_shared/service/nav.service';
 import { HeaderService } from '../../../_shared/service/header.service';
@@ -9,7 +9,7 @@ import { Location, CurrencyPipe, DatePipe } from '@angular/common';
 import { environment } from 'src/environments/environment';
 import moment from 'moment';
 
-import { Session } from '../../../_shared/models/session';
+import { Session } from '../../../core/auth/session.model';
 import { Dialog, DialogResult } from '../../../_shared/models/dialog';
 import { LicenseListRow, LicenseRow, LicenseUpload } from '../../../_shared/models/license';
 import { DialogModalComponent } from '../../../utils/dialog-modal/dialog-modal.component';

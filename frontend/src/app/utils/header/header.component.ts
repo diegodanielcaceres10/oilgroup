@@ -1,11 +1,11 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { AuthService } from '../../_shared/service/auth.service';
+import { AuthService } from '../../core/auth/auth.service';
 import { HeaderService } from 'src/app/_shared/service/header.service';
 import { trigger, style, animate, transition } from '@angular/animations';
 import moment from 'moment';
 
 import { Alert } from '../../_shared/models/alert';
-import { Session } from '../../_shared/models/session';
+import { Session } from '../../core/auth/session.model';
 @Component({
     selector: 'app-header',
     templateUrl: './header.component.html',
