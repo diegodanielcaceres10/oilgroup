@@ -1,4 +1,4 @@
-import { Provider } from './provider.model';
+import { Provider } from '../provider/provider.model';
 
 /** Row of article/getAll and article/exportStock. `stock` is the computed balance. */
 export interface ArticleRow {

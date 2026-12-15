@@ -1,16 +1,16 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { BuyService } from '../../../_shared/service/buy.service';
-import { ProviderService } from '../../../_shared/service/provider.service';
-import { ArticleService } from '../../../_shared/service/article.service';
+import { ProviderService } from '../../../data/provider/provider.service';
+import { ArticleService } from '../../../data/article/article.service';
 import { NavService } from '../../../shared/services/nav.service';
 import { HeaderService } from '../../../shared/services/header.service';
 import { LoadService } from '../../../shared/services/load.service';
 import { Location, CurrencyPipe, DatePipe, NgClass } from '@angular/common';
 
-import { ArticleRow } from '../../../_shared/models/article.model';
+import { ArticleRow } from '../../../data/article/article.model';
 import { Dialog, DialogForm, DialogResult } from '../../../shared/models/dialog.model';
-import { ProviderRow } from '../../../_shared/models/provider.model';
+import { ProviderRow } from '../../../data/provider/provider.model';
 import { DialogModalComponent } from '../../../shared/ui/dialog-modal/dialog-modal.component';
 import { FormComponent } from '../../../shared/ui/form/form.component';
 @Component({

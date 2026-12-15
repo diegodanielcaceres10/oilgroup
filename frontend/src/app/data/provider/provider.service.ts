@@ -1,7 +1,7 @@
 import { Service, inject } from '@angular/core';
 import { ApiService } from '../../core/api/api.service';
 import { ApiFilter, ApiResponse } from '../../core/api/api.model';
-import { ProviderDetail, ProviderRow, ProviderUpdate, ProviderWrite } from '../models/provider.model';
+import { ProviderDetail, ProviderRow, ProviderUpdate, ProviderWrite } from './provider.model';
 
 import { lastValueFrom } from 'rxjs';
 @Service()

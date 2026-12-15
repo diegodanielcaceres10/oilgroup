@@ -1,7 +1,7 @@
 import { Component, OnInit, ChangeDetectionStrategy, OnDestroy } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/auth/auth.service';
-import { ArticleService } from '../../../_shared/service/article.service';
+import { ArticleService } from '../../../data/article/article.service';
 import { NavService } from '../../../shared/services/nav.service';
 import { HeaderService } from '../../../shared/services/header.service';
 import { LoadService } from '../../../shared/services/load.service';
@@ -12,7 +12,7 @@ import { Subscription } from 'rxjs';
 import { ApiFilter } from '../../../core/api/api.model';
 import { Filter } from '../../../shared/models/filter.model';
 import { Dialog, DialogForm, DialogResult } from '../../../shared/models/dialog.model';
-import { ArticleRow } from '../../../_shared/models/article.model';
+import { ArticleRow } from '../../../data/article/article.model';
 import { Session } from '../../../core/auth/session.model';
 import { DialogModalComponent } from '../../../shared/ui/dialog-modal/dialog-modal.component';
 @Component({

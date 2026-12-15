@@ -3,7 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../../core/auth/auth.service';
 import { SaleService } from '../../../_shared/service/sale.service';
 import { CustomerService } from '../../../_shared/service/customer.service';
-import { ArticleService } from '../../../_shared/service/article.service';
+import { ArticleService } from '../../../data/article/article.service';
 import { NavService } from '../../../shared/services/nav.service';
 import { HeaderService } from '../../../shared/services/header.service';
 import { LoadService } from '../../../shared/services/load.service';
@@ -11,7 +11,7 @@ import { Location, CurrencyPipe, DatePipe, NgClass } from '@angular/common';
 import { Subscription } from 'rxjs';
 
 import { Session } from '../../../core/auth/session.model';
-import { PriceListRow } from '../../../_shared/models/article.model';
+import { PriceListRow } from '../../../data/article/article.model';
 import { Customer, CustomerRow } from '../../../_shared/models/customer.model';
 import { DialogForm } from '../../../shared/models/dialog.model';
 import { SaleDraft } from '../../../_shared/models/sale.model';

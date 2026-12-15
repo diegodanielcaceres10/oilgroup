@@ -1,5 +1,5 @@
 import { Customer } from './customer.model';
-import { User } from './user.model';
+import { User } from '../../data/user/user.model';
 
 /** Row of the sale table. */
 export interface Sale {

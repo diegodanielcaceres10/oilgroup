@@ -1,8 +1,8 @@
 import { Component, OnInit, ChangeDetectionStrategy, OnDestroy } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { ArticleService } from '../../../_shared/service/article.service';
+import { ArticleService } from '../../../data/article/article.service';
 import { BrandService } from '../../../_shared/service/brand.service';
-import { ProviderService } from '../../../_shared/service/provider.service';
+import { ProviderService } from '../../../data/provider/provider.service';
 import { CategoryService } from '../../../_shared/service/category.service';
 import { NavService } from '../../../shared/services/nav.service';
 import { HeaderService } from '../../../shared/services/header.service';
@@ -18,10 +18,10 @@ import am4themes_dataviz from "@amcharts/amcharts4/themes/dataviz";
 
 import { Subscription } from 'rxjs';
 import { Dialog, DialogForm, DialogResult } from '../../../shared/models/dialog.model';
-import { ArticleProfitability } from '../../../_shared/models/article.model';
+import { ArticleProfitability } from '../../../data/article/article.model';
 import { Brand } from '../../../_shared/models/brand.model';
 import { Category } from '../../../_shared/models/category.model';
-import { Provider } from '../../../_shared/models/provider.model';
+import { Provider } from '../../../data/provider/provider.model';
 import { DialogModalComponent } from '../../../shared/ui/dialog-modal/dialog-modal.component';
 import { FormComponent } from '../../../shared/ui/form/form.component';
 @Component({

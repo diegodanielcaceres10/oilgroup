@@ -1,13 +1,13 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { ProviderService } from '../../../_shared/service/provider.service';
+import { ProviderService } from '../../../data/provider/provider.service';
 import { NavService } from '../../../shared/services/nav.service';
 import { HeaderService } from '../../../shared/services/header.service';
 import { LoadService } from '../../../shared/services/load.service';
 import { Location, CurrencyPipe, DatePipe, NgClass } from '@angular/common';
 
 import { Dialog, DialogForm, DialogResult } from '../../../shared/models/dialog.model';
-import { ProviderUpdate, ProviderWrite } from '../../../_shared/models/provider.model';
+import { ProviderUpdate, ProviderWrite } from '../../../data/provider/provider.model';
 import { DialogModalComponent } from '../../../shared/ui/dialog-modal/dialog-modal.component';
 import { FormComponent } from '../../../shared/ui/form/form.component';
 @Component({

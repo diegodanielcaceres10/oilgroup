@@ -2,7 +2,7 @@ import { Service, EventEmitter, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { ApiService } from '../../core/api/api.service';
 import { ApiFilter, ApiResponse } from '../../core/api/api.model';
-import { UserDetail, UserKey, UserRow, UserUpdate, UserWrite } from '../models/user.model';
+import { UserDetail, UserKey, UserRow, UserUpdate, UserWrite } from './user.model';
 
 import { lastValueFrom } from 'rxjs';
 @Service()

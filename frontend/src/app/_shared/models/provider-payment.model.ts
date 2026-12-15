@@ -1,4 +1,4 @@
-import { Provider } from './provider.model';
+import { Provider } from '../../data/provider/provider.model';
 
 /** Row of the provider_payment table. */
 export interface ProviderPayment {

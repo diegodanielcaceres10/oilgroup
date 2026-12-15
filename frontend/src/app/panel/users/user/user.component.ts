@@ -3,14 +3,14 @@ import { RouterLink, ActivatedRoute } from '@angular/router';
 import { DialogModalComponent } from '../../../shared/ui/dialog-modal/dialog-modal.component';
 import { FormComponent } from '../../../shared/ui/form/form.component';
 import { Component, OnInit, ChangeDetectionStrategy, OnDestroy } from '@angular/core';
-import { UserService } from '../../../_shared/service/user.service';
+import { UserService } from '../../../data/user/user.service';
 import { NavService } from '../../../shared/services/nav.service';
 import { HeaderService } from '../../../shared/services/header.service';
 import { LoadService } from '../../../shared/services/load.service';
 
 import { Subscription } from 'rxjs';
 import { Dialog, DialogForm, DialogResult } from '../../../shared/models/dialog.model';
-import { UserSale, UserUpdate, UserWrite } from '../../../_shared/models/user.model';
+import { UserSale, UserUpdate, UserWrite } from '../../../data/user/user.model';
 @Component({
     selector: 'app-user',
     templateUrl: './user.component.html',
