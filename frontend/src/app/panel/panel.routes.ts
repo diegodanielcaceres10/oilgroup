@@ -23,7 +23,7 @@ export const panelRoutes: Routes = [
                 path: "usuarios", canActivate: [LicenseAuthGuard], loadChildren: () => import("./users/users.routes").then(m => m.usersRoutes),
             },
             {
-                path: "licencia", loadChildren: () => import("./license/license.routes").then(m => m.licenseRoutes),
+                path: "licencia", loadChildren: () => import("../features/license/license.routes").then(m => m.licenseRoutes),
             },
             {
                 path: "reporte/pagos/:page", canActivate: [LicenseAuthGuard, SuperAdminAuthGuard], loadComponent: () => import("./home/report.component").then(m => m.ReportComponent),

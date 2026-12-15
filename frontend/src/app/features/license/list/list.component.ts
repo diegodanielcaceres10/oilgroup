@@ -1,7 +1,7 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/auth/auth.service';
-import { LicenseService } from '../../../_shared/service/license.service';
+import { LicenseService } from '../data/license.service';
 import { NavService } from '../../../shared/services/nav.service';
 import { HeaderService } from '../../../shared/services/header.service';
 import { LoadService } from '../../../shared/services/load.service';
@@ -11,7 +11,7 @@ import moment from 'moment';
 
 import { Session } from '../../../core/auth/session.model';
 import { Dialog, DialogResult } from '../../../shared/models/dialog.model';
-import { LicenseListRow, LicenseRow, LicenseUpload } from '../../../_shared/models/license.model';
+import { LicenseListRow, LicenseRow, LicenseUpload } from '../models/license.model';
 import { DialogModalComponent } from '../../../shared/ui/dialog-modal/dialog-modal.component';
 @Component({
     selector: 'app-list',
