@@ -2,16 +2,16 @@ import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/auth/auth.service';
 import { CustomerService } from '../../../_shared/service/customer.service';
-import { NavService } from '../../../_shared/service/nav.service';
-import { HeaderService } from '../../../_shared/service/header.service';
-import { LoadService } from '../../../_shared/service/load.service';
+import { NavService } from '../../../shared/services/nav.service';
+import { HeaderService } from '../../../shared/services/header.service';
+import { LoadService } from '../../../shared/services/load.service';
 import { Location, CurrencyPipe, NgClass } from '@angular/common';
 
-import { ApiFilter, Filter } from '../../../_shared/models/filter.model';
-import { Dialog, DialogResult } from '../../../_shared/models/dialog.model';
+import { ApiFilter, Filter } from '../../../shared/models/filter.model';
+import { Dialog, DialogResult } from '../../../shared/models/dialog.model';
 import { CustomerRow } from '../../../_shared/models/customer.model';
 import { Session } from '../../../core/auth/session.model';
-import { DialogModalComponent } from '../../../utils/dialog-modal/dialog-modal.component';
+import { DialogModalComponent } from '../../../shared/ui/dialog-modal/dialog-modal.component';
 @Component({
     selector: 'app-list',
     templateUrl: './list.component.html',

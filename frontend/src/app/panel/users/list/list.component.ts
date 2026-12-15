@@ -1,17 +1,17 @@
 import { NgClass, Location } from '@angular/common';
 import { RouterLink, ActivatedRoute } from '@angular/router';
-import { DialogModalComponent } from '../../../utils/dialog-modal/dialog-modal.component';
+import { DialogModalComponent } from '../../../shared/ui/dialog-modal/dialog-modal.component';
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { AuthService } from '../../../core/auth/auth.service';
 import { UserService } from '../../../_shared/service/user.service';
-import { NavService } from '../../../_shared/service/nav.service';
-import { HeaderService } from '../../../_shared/service/header.service';
-import { LoadService } from '../../../_shared/service/load.service';
+import { NavService } from '../../../shared/services/nav.service';
+import { HeaderService } from '../../../shared/services/header.service';
+import { LoadService } from '../../../shared/services/load.service';
 
 
 import { Session } from '../../../core/auth/session.model';
-import { Dialog, DialogResult } from '../../../_shared/models/dialog.model';
-import { Filter } from '../../../_shared/models/filter.model';
+import { Dialog, DialogResult } from '../../../shared/models/dialog.model';
+import { Filter } from '../../../shared/models/filter.model';
 import { UserRow } from '../../../_shared/models/user.model';
 @Component({
     selector: 'app-list',

@@ -2,15 +2,15 @@ import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ProviderPaymentService } from '../../../_shared/service/provider-payment.service';
 import { ProviderService } from '../../../_shared/service/provider.service';
-import { NavService } from '../../../_shared/service/nav.service';
-import { HeaderService } from '../../../_shared/service/header.service';
-import { LoadService } from '../../../_shared/service/load.service';
+import { NavService } from '../../../shared/services/nav.service';
+import { HeaderService } from '../../../shared/services/header.service';
+import { LoadService } from '../../../shared/services/load.service';
 import { Location, CurrencyPipe, DatePipe } from '@angular/common';
 
-import { Dialog, DialogForm, DialogResult } from '../../../_shared/models/dialog.model';
+import { Dialog, DialogForm, DialogResult } from '../../../shared/models/dialog.model';
 import { ProviderRow } from '../../../_shared/models/provider.model';
-import { DialogModalComponent } from '../../../utils/dialog-modal/dialog-modal.component';
-import { FormComponent } from '../../../utils/form/form.component';
+import { DialogModalComponent } from '../../../shared/ui/dialog-modal/dialog-modal.component';
+import { FormComponent } from '../../../shared/ui/form/form.component';
 @Component({
     selector: 'app-payment',
     templateUrl: './payment.component.html',

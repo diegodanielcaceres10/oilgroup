@@ -4,19 +4,19 @@ import { AuthService } from '../../../core/auth/auth.service';
 import { SaleService } from '../../../_shared/service/sale.service';
 import { CustomerService } from '../../../_shared/service/customer.service';
 import { ArticleService } from '../../../_shared/service/article.service';
-import { NavService } from '../../../_shared/service/nav.service';
-import { HeaderService } from '../../../_shared/service/header.service';
-import { LoadService } from '../../../_shared/service/load.service';
+import { NavService } from '../../../shared/services/nav.service';
+import { HeaderService } from '../../../shared/services/header.service';
+import { LoadService } from '../../../shared/services/load.service';
 import { Location, CurrencyPipe, DatePipe, NgClass } from '@angular/common';
 import { Subscription } from 'rxjs';
 
 import { Session } from '../../../core/auth/session.model';
 import { PriceListRow } from '../../../_shared/models/article.model';
 import { Customer, CustomerRow } from '../../../_shared/models/customer.model';
-import { DialogForm } from '../../../_shared/models/dialog.model';
+import { DialogForm } from '../../../shared/models/dialog.model';
 import { SaleDraft } from '../../../_shared/models/sale.model';
-import { DialogModalComponent } from '../../../utils/dialog-modal/dialog-modal.component';
-import { FormComponent } from '../../../utils/form/form.component';
+import { DialogModalComponent } from '../../../shared/ui/dialog-modal/dialog-modal.component';
+import { FormComponent } from '../../../shared/ui/form/form.component';
 @Component({
     selector: 'app-sale',
     templateUrl: './sale.component.html',

@@ -2,9 +2,9 @@ import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
 import { MetricService } from '../../_shared/service/metric.service';
-import { NavService } from '../../_shared/service/nav.service';
-import { HeaderService } from '../../_shared/service/header.service';
-import { LoadService } from '../../_shared/service/load.service';
+import { NavService } from '../../shared/services/nav.service';
+import { HeaderService } from '../../shared/services/header.service';
+import { LoadService } from '../../shared/services/load.service';
 
 /* AM Charts */
 import * as am4core from "@amcharts/amcharts4/core";

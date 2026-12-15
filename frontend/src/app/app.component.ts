@@ -1,6 +1,6 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { LoadService } from './_shared/service/load.service';
+import { LoadService } from './shared/services/load.service';
 import { environment } from 'src/environments/environment';
 
 @Component({

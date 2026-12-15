@@ -1,6 +1,6 @@
 import { NgClass } from '@angular/common';
 import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
-import { LoadService } from '../../_shared/service/load.service';
+import { LoadService } from '../../services/load.service';
 
 @Component({
     selector: 'app-load',

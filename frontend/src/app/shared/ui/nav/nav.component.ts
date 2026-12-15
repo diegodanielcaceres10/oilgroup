@@ -1,12 +1,12 @@
 import { NgClass } from '@angular/common';
 import { Component, OnInit, ViewChild, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
-import { AuthService } from '../../core/auth/auth.service';
-import { NavService } from 'src/app/_shared/service/nav.service';
-import { LoadService } from '../../_shared/service/load.service';
+import { AuthService } from '../../../core/auth/auth.service';
+import { NavService } from 'src/app/shared/services/nav.service';
+import { LoadService } from '../../services/load.service';
 
-import { Session } from '../../core/auth/session.model';
-import { NavItem } from '../../_shared/models/nav.model';
+import { Session } from '../../../core/auth/session.model';
+import { NavItem } from '../../models/nav.model';
 @Component({
     selector: 'app-nav',
     templateUrl: './nav.component.html',

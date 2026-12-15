@@ -1,15 +1,15 @@
 import { CurrencyPipe, DatePipe, NgClass, Location } from '@angular/common';
 import { RouterLink, ActivatedRoute } from '@angular/router';
-import { DialogModalComponent } from '../../../utils/dialog-modal/dialog-modal.component';
-import { FormComponent } from '../../../utils/form/form.component';
+import { DialogModalComponent } from '../../../shared/ui/dialog-modal/dialog-modal.component';
+import { FormComponent } from '../../../shared/ui/form/form.component';
 import { Component, OnInit, ChangeDetectionStrategy, OnDestroy } from '@angular/core';
 import { UserService } from '../../../_shared/service/user.service';
-import { NavService } from '../../../_shared/service/nav.service';
-import { HeaderService } from '../../../_shared/service/header.service';
-import { LoadService } from '../../../_shared/service/load.service';
+import { NavService } from '../../../shared/services/nav.service';
+import { HeaderService } from '../../../shared/services/header.service';
+import { LoadService } from '../../../shared/services/load.service';
 
 import { Subscription } from 'rxjs';
-import { Dialog, DialogForm, DialogResult } from '../../../_shared/models/dialog.model';
+import { Dialog, DialogForm, DialogResult } from '../../../shared/models/dialog.model';
 import { UserSale, UserUpdate, UserWrite } from '../../../_shared/models/user.model';
 @Component({
     selector: 'app-user',

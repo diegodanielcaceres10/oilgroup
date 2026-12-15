@@ -1,9 +1,9 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { LoadService } from '../_shared/service/load.service';
-import { HeaderComponent } from '../utils/header/header.component';
-import { LoadComponent } from '../utils/load/load.component';
-import { NavComponent } from '../utils/nav/nav.component';
+import { LoadService } from '../shared/services/load.service';
+import { HeaderComponent } from '../shared/ui/header/header.component';
+import { LoadComponent } from '../shared/ui/load/load.component';
+import { NavComponent } from '../shared/ui/nav/nav.component';
 
 @Component({
     selector: 'app-panel',

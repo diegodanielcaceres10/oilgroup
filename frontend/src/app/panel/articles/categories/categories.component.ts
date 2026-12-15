@@ -1,14 +1,14 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CategoryService } from '../../../_shared/service/category.service';
-import { NavService } from '../../../_shared/service/nav.service';
-import { HeaderService } from '../../../_shared/service/header.service';
-import { LoadService } from '../../../_shared/service/load.service';
+import { NavService } from '../../../shared/services/nav.service';
+import { HeaderService } from '../../../shared/services/header.service';
+import { LoadService } from '../../../shared/services/load.service';
 import { Location } from '@angular/common';
 import { Category, CategoryUpdate } from '../../../_shared/models/category.model';
-import { Dialog, DialogForm, DialogResult } from '../../../_shared/models/dialog.model';
-import { Filter } from '../../../_shared/models/filter.model';
-import { DialogModalComponent } from '../../../utils/dialog-modal/dialog-modal.component';
+import { Dialog, DialogForm, DialogResult } from '../../../shared/models/dialog.model';
+import { Filter } from '../../../shared/models/filter.model';
+import { DialogModalComponent } from '../../../shared/ui/dialog-modal/dialog-modal.component';
 
 @Component({
     selector: 'app-categories',

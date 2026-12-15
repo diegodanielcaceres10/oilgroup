@@ -3,16 +3,16 @@ import { ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../../core/auth/auth.service';
 import { CustomerPaymentService } from '../../../_shared/service/customer-payment.service';
 import { CustomerService } from '../../../_shared/service/customer.service';
-import { NavService } from '../../../_shared/service/nav.service';
-import { HeaderService } from '../../../_shared/service/header.service';
-import { LoadService } from '../../../_shared/service/load.service';
+import { NavService } from '../../../shared/services/nav.service';
+import { HeaderService } from '../../../shared/services/header.service';
+import { LoadService } from '../../../shared/services/load.service';
 import { Location, CurrencyPipe, DatePipe } from '@angular/common';
 
-import { Dialog, DialogForm, DialogResult } from '../../../_shared/models/dialog.model';
+import { Dialog, DialogForm, DialogResult } from '../../../shared/models/dialog.model';
 import { CustomerRow } from '../../../_shared/models/customer.model';
 import { Session } from '../../../core/auth/session.model';
-import { DialogModalComponent } from '../../../utils/dialog-modal/dialog-modal.component';
-import { FormComponent } from '../../../utils/form/form.component';
+import { DialogModalComponent } from '../../../shared/ui/dialog-modal/dialog-modal.component';
+import { FormComponent } from '../../../shared/ui/form/form.component';
 @Component({
     selector: 'app-payment',
     templateUrl: './payment.component.html',
