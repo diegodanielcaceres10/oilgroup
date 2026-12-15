@@ -9,8 +9,8 @@ import { HeaderService } from '../../../_shared/service/header.service';
 import { LoadService } from '../../../_shared/service/load.service';
 
 import { Subscription } from 'rxjs';
-import { Dialog, DialogForm, DialogResult } from '../../../_shared/models/dialog';
-import { UserSale, UserUpdate, UserWrite } from '../../../_shared/models/user';
+import { Dialog, DialogForm, DialogResult } from '../../../_shared/models/dialog.model';
+import { UserSale, UserUpdate, UserWrite } from '../../../_shared/models/user.model';
 @Component({
     selector: 'app-user',
     templateUrl: './user.component.html',

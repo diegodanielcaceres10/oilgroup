@@ -1,4 +1,4 @@
-import { Provider } from './provider';
+import { Provider } from './provider.model';
 
 /** Row of the buy table: a purchase from a provider. */
 export interface Buy {

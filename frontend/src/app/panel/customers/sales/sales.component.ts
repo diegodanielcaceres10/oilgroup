@@ -8,7 +8,7 @@ import { LoadService } from '../../../_shared/service/load.service';
 import { Location, CurrencyPipe, DatePipe, NgClass } from '@angular/common';
 
 import { Session } from '../../../core/auth/session.model';
-import { SaleFilter, SaleRow } from '../../../_shared/models/sale';
+import { SaleFilter, SaleRow } from '../../../_shared/models/sale.model';
 @Component({
     selector: 'app-sales',
     templateUrl: './sales.component.html',

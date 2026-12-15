@@ -3,7 +3,7 @@ import { NgClass } from '@angular/common';
 import { Router } from '@angular/router';
 import { AuthService } from '../core/auth/auth.service';
 import { LoadService } from '../_shared/service/load.service';
-import { DialogForm, DialogResult } from '../_shared/models/dialog';
+import { DialogForm, DialogResult } from '../_shared/models/dialog.model';
 import { FormComponent } from '../utils/form/form.component';
 import { LoadComponent } from '../utils/load/load.component';
 

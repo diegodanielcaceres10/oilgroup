@@ -6,9 +6,9 @@ import { HeaderService } from '../../../_shared/service/header.service';
 import { LoadService } from '../../../_shared/service/load.service';
 import { Location, CurrencyPipe, NgClass } from '@angular/common';
 
-import { Dialog, DialogResult } from '../../../_shared/models/dialog';
-import { Filter } from '../../../_shared/models/filter';
-import { ProviderRow } from '../../../_shared/models/provider';
+import { Dialog, DialogResult } from '../../../_shared/models/dialog.model';
+import { Filter } from '../../../_shared/models/filter.model';
+import { ProviderRow } from '../../../_shared/models/provider.model';
 import { DialogModalComponent } from '../../../utils/dialog-modal/dialog-modal.component';
 @Component({
     selector: 'app-list',

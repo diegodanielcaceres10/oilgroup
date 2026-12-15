@@ -1,7 +1,7 @@
 import { Component, OnInit, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { ReactiveFormsModule, Validators, UntypedFormGroup, UntypedFormControl, ValidatorFn } from '@angular/forms';
-import { DialogForm, FormField, FormSubmit } from '../../_shared/models/dialog';
+import { DialogForm, FormField, FormSubmit } from '../../_shared/models/dialog.model';
 
 @Component({
     selector: 'app-form',

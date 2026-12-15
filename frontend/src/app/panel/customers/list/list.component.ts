@@ -7,9 +7,9 @@ import { HeaderService } from '../../../_shared/service/header.service';
 import { LoadService } from '../../../_shared/service/load.service';
 import { Location, CurrencyPipe, NgClass } from '@angular/common';
 
-import { ApiFilter, Filter } from '../../../_shared/models/filter';
-import { Dialog, DialogResult } from '../../../_shared/models/dialog';
-import { CustomerRow } from '../../../_shared/models/customer';
+import { ApiFilter, Filter } from '../../../_shared/models/filter.model';
+import { Dialog, DialogResult } from '../../../_shared/models/dialog.model';
+import { CustomerRow } from '../../../_shared/models/customer.model';
 import { Session } from '../../../core/auth/session.model';
 import { DialogModalComponent } from '../../../utils/dialog-modal/dialog-modal.component';
 @Component({

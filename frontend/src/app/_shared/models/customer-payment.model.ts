@@ -1,4 +1,4 @@
-import { Customer } from './customer';
+import { Customer } from './customer.model';
 
 /** Row of the customer_payment table. */
 export interface CustomerPayment {

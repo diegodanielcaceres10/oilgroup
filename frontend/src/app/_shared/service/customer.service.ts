@@ -1,8 +1,8 @@
 import { Service, EventEmitter, inject } from '@angular/core';
 import { ApiService } from '../../core/api/api.service';
-import { ApiResponse } from '../models/api';
-import { CustomerDetail, CustomerRow, CustomerUpdate, CustomerWrite } from '../models/customer';
-import { ApiFilter } from '../models/filter';
+import { ApiResponse } from '../models/api.model';
+import { CustomerDetail, CustomerRow, CustomerUpdate, CustomerWrite } from '../models/customer.model';
+import { ApiFilter } from '../models/filter.model';
 
 import { lastValueFrom } from 'rxjs';
 @Service()

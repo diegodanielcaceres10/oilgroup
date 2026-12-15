@@ -8,9 +8,9 @@ import { HeaderService } from '../../../_shared/service/header.service';
 import { LoadService } from '../../../_shared/service/load.service';
 import { Location, CurrencyPipe, DatePipe, NgClass } from '@angular/common';
 
-import { ArticleRow } from '../../../_shared/models/article';
-import { Dialog, DialogForm, DialogResult } from '../../../_shared/models/dialog';
-import { ProviderRow } from '../../../_shared/models/provider';
+import { ArticleRow } from '../../../_shared/models/article.model';
+import { Dialog, DialogForm, DialogResult } from '../../../_shared/models/dialog.model';
+import { ProviderRow } from '../../../_shared/models/provider.model';
 import { DialogModalComponent } from '../../../utils/dialog-modal/dialog-modal.component';
 import { FormComponent } from '../../../utils/form/form.component';
 @Component({

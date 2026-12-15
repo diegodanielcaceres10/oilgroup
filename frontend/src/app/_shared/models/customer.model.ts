@@ -1,4 +1,4 @@
-import { User } from './user';
+import { User } from './user.model';
 
 /** Row of the customer table. */
 export interface Customer {

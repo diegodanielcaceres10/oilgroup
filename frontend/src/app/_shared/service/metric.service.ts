@@ -1,7 +1,7 @@
 import { Service, inject } from '@angular/core';
 import { ApiService } from '../../core/api/api.service';
-import { ApiResponse } from '../models/api';
-import { Metric, MetricExtend } from '../models/metric';
+import { ApiResponse } from '../models/api.model';
+import { Metric, MetricExtend } from '../models/metric.model';
 
 import { lastValueFrom } from 'rxjs';
 @Service()

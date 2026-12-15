@@ -5,9 +5,9 @@ import { NavService } from '../../../_shared/service/nav.service';
 import { HeaderService } from '../../../_shared/service/header.service';
 import { LoadService } from '../../../_shared/service/load.service';
 import { Location } from '@angular/common';
-import { Category, CategoryUpdate } from '../../../_shared/models/category';
-import { Dialog, DialogForm, DialogResult } from '../../../_shared/models/dialog';
-import { Filter } from '../../../_shared/models/filter';
+import { Category, CategoryUpdate } from '../../../_shared/models/category.model';
+import { Dialog, DialogForm, DialogResult } from '../../../_shared/models/dialog.model';
+import { Filter } from '../../../_shared/models/filter.model';
 import { DialogModalComponent } from '../../../utils/dialog-modal/dialog-modal.component';
 
 @Component({

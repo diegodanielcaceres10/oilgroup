@@ -9,8 +9,8 @@ import moment from 'moment';
 import { HttpEventType } from '@angular/common/http';
 
 import { Subscription } from 'rxjs';
-import { Dialog, DialogResult } from '../../_shared/models/dialog';
-import { Filter } from '../../_shared/models/filter';
+import { Dialog, DialogResult } from '../../_shared/models/dialog.model';
+import { Filter } from '../../_shared/models/filter.model';
 import { DialogModalComponent } from '../../utils/dialog-modal/dialog-modal.component';
 @Component({
     selector: 'app-report',

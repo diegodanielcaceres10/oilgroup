@@ -10,8 +10,8 @@ import { environment } from 'src/environments/environment';
 import moment from 'moment';
 
 import { Session } from '../../../core/auth/session.model';
-import { Dialog, DialogResult } from '../../../_shared/models/dialog';
-import { LicenseListRow, LicenseRow, LicenseUpload } from '../../../_shared/models/license';
+import { Dialog, DialogResult } from '../../../_shared/models/dialog.model';
+import { LicenseListRow, LicenseRow, LicenseUpload } from '../../../_shared/models/license.model';
 import { DialogModalComponent } from '../../../utils/dialog-modal/dialog-modal.component';
 @Component({
     selector: 'app-list',

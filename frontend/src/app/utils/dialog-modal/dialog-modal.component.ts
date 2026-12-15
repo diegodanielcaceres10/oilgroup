@@ -1,7 +1,7 @@
 import { CurrencyPipe, NgClass } from '@angular/common';
 import { Component, OnInit, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { DialogResult } from '../../_shared/models/dialog';
+import { DialogResult } from '../../_shared/models/dialog.model';
 import { FormComponent } from '../form/form.component';
 
 @Component({

@@ -11,10 +11,10 @@ import { Location, CurrencyPipe, DatePipe, NgClass } from '@angular/common';
 import { Subscription } from 'rxjs';
 
 import { Session } from '../../../core/auth/session.model';
-import { PriceListRow } from '../../../_shared/models/article';
-import { Customer, CustomerRow } from '../../../_shared/models/customer';
-import { DialogForm } from '../../../_shared/models/dialog';
-import { SaleDraft } from '../../../_shared/models/sale';
+import { PriceListRow } from '../../../_shared/models/article.model';
+import { Customer, CustomerRow } from '../../../_shared/models/customer.model';
+import { DialogForm } from '../../../_shared/models/dialog.model';
+import { SaleDraft } from '../../../_shared/models/sale.model';
 import { DialogModalComponent } from '../../../utils/dialog-modal/dialog-modal.component';
 import { FormComponent } from '../../../utils/form/form.component';
 @Component({

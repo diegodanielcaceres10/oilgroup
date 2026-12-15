@@ -10,9 +10,9 @@ import { LoadService } from '../../../_shared/service/load.service';
 
 
 import { Session } from '../../../core/auth/session.model';
-import { Dialog, DialogResult } from '../../../_shared/models/dialog';
-import { Filter } from '../../../_shared/models/filter';
-import { UserRow } from '../../../_shared/models/user';
+import { Dialog, DialogResult } from '../../../_shared/models/dialog.model';
+import { Filter } from '../../../_shared/models/filter.model';
+import { UserRow } from '../../../_shared/models/user.model';
 @Component({
     selector: 'app-list',
     templateUrl: './list.component.html',

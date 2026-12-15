@@ -6,7 +6,7 @@ import { NavService } from 'src/app/_shared/service/nav.service';
 import { LoadService } from '../../_shared/service/load.service';
 
 import { Session } from '../../core/auth/session.model';
-import { NavItem } from '../../_shared/models/nav';
+import { NavItem } from '../../_shared/models/nav.model';
 @Component({
     selector: 'app-nav',
     templateUrl: './nav.component.html',

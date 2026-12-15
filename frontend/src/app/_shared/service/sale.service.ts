@@ -2,8 +2,8 @@ import { Service, EventEmitter, inject } from '@angular/core';
 import { ApiService } from '../../core/api/api.service';
 
 import { lastValueFrom } from 'rxjs';
-import { ApiResponse } from '../models/api';
-import { SaleDetail, SaleDraft, SaleFilter, SaleRow } from '../models/sale';
+import { ApiResponse } from '../models/api.model';
+import { SaleDetail, SaleDraft, SaleFilter, SaleRow } from '../models/sale.model';
 @Service()
 export class SaleService {
 

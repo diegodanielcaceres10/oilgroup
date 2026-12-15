@@ -10,9 +10,9 @@ import { Location, CurrencyPipe, DatePipe, NgClass } from '@angular/common';
 import { HttpEventType } from '@angular/common/http';
 
 import { Subscription } from 'rxjs';
-import { Dialog, DialogForm, DialogResult } from '../../../_shared/models/dialog';
-import { CustomerMovement, CustomerUpdate, CustomerWrite } from '../../../_shared/models/customer';
-import { User } from '../../../_shared/models/user';
+import { Dialog, DialogForm, DialogResult } from '../../../_shared/models/dialog.model';
+import { CustomerMovement, CustomerUpdate, CustomerWrite } from '../../../_shared/models/customer.model';
+import { User } from '../../../_shared/models/user.model';
 import { Session } from '../../../core/auth/session.model';
 import { DialogModalComponent } from '../../../utils/dialog-modal/dialog-modal.component';
 import { FormComponent } from '../../../utils/form/form.component';

@@ -1,5 +1,5 @@
 import { Service, Output, EventEmitter } from '@angular/core';
-import { NavPage } from '../models/nav';
+import { NavPage } from '../models/nav.model';
 
 @Service()
 export class NavService {

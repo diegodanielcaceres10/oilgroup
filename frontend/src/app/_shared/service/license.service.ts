@@ -1,8 +1,8 @@
 import { Service, inject } from '@angular/core';
 import { ApiService } from '../../core/api/api.service';
-import { ApiResponse } from '../models/api';
-import { ApiFilter } from '../models/filter';
-import { DollarQuote, LicenseDetail, LicensePaymentApproval, LicensePriceUpdate, LicenseRemoveResponse, LicenseRow, LicenseUpload } from '../models/license';
+import { ApiResponse } from '../models/api.model';
+import { ApiFilter } from '../models/filter.model';
+import { DollarQuote, LicenseDetail, LicensePaymentApproval, LicensePriceUpdate, LicenseRemoveResponse, LicenseRow, LicenseUpload } from '../models/license.model';
 
 import { lastValueFrom } from 'rxjs';
 @Service()

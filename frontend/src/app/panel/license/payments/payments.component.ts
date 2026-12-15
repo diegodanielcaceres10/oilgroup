@@ -7,8 +7,8 @@ import { LoadService } from '../../../_shared/service/load.service';
 import { Location, CurrencyPipe, DatePipe, NgClass } from '@angular/common';
 import moment from 'moment';
 
-import { Dialog, DialogResult } from '../../../_shared/models/dialog';
-import { LicensePayment } from '../../../_shared/models/license';
+import { Dialog, DialogResult } from '../../../_shared/models/dialog.model';
+import { LicensePayment } from '../../../_shared/models/license.model';
 import { DialogModalComponent } from '../../../utils/dialog-modal/dialog-modal.component';
 @Component({
     selector: 'app-payments',

@@ -12,7 +12,7 @@ import * as am4charts from "@amcharts/amcharts4/charts";
 import am4themes_animated from "@amcharts/amcharts4/themes/animated";
 import am4themes_dataviz from "@amcharts/amcharts4/themes/dataviz";
 
-import { Metric, MetricExtend, MetricTotal, MetricTypeTotal } from '../../_shared/models/metric';
+import { Metric, MetricExtend, MetricTotal, MetricTypeTotal } from '../../_shared/models/metric.model';
 import { Session } from '../../core/auth/session.model';
 @Component({
     selector: 'app-home',

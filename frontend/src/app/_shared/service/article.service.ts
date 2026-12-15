@@ -1,8 +1,8 @@
 import { Service, Output, EventEmitter, inject } from '@angular/core';
 import { ApiService } from '../../core/api/api.service';
-import { ApiResponse } from '../models/api';
-import { ArticleDetail, ArticleRow, ArticleUpdate, ArticleWrite, MeasureAdd, MeasureDelete, MeasureUpdate, PriceListRow, PriceRow, PriceUpdate, StockAdjustment } from '../models/article';
-import { ApiFilter } from '../models/filter';
+import { ApiResponse } from '../models/api.model';
+import { ArticleDetail, ArticleRow, ArticleUpdate, ArticleWrite, MeasureAdd, MeasureDelete, MeasureUpdate, PriceListRow, PriceRow, PriceUpdate, StockAdjustment } from '../models/article.model';
+import { ApiFilter } from '../models/filter.model';
 
 import { lastValueFrom } from 'rxjs';
 @Service()

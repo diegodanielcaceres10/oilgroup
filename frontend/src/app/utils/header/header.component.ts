@@ -4,7 +4,7 @@ import { HeaderService } from 'src/app/_shared/service/header.service';
 import { trigger, style, animate, transition } from '@angular/animations';
 import moment from 'moment';
 
-import { Alert } from '../../_shared/models/alert';
+import { Alert } from '../../_shared/models/alert.model';
 import { Session } from '../../core/auth/session.model';
 @Component({
     selector: 'app-header',
