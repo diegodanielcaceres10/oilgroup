@@ -1,6 +1,6 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { ProviderPaymentService } from '../../../_shared/service/provider-payment.service';
+import { ProviderPaymentService } from '../data/provider-payment.service';
 import { ProviderService } from '../../../data/provider/provider.service';
 import { NavService } from '../../../shared/services/nav.service';
 import { HeaderService } from '../../../shared/services/header.service';

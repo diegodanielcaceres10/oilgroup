@@ -1,6 +1,6 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { BuyService } from '../../../_shared/service/buy.service';
+import { BuyService } from '../data/buy.service';
 import { ProviderService } from '../../../data/provider/provider.service';
 import { ArticleService } from '../../../data/article/article.service';
 import { NavService } from '../../../shared/services/nav.service';
