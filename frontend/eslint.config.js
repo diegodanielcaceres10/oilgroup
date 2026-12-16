@@ -41,22 +41,16 @@ const listFolders = (relativeDir) => {
 };
 
 // Import boundaries: features -> core, shared and data; data -> core; shared ->
-// core; core depends on none of them. A feature never imports another feature. The legacy folder names (_shared, utils, login, panel/*) stay listed
-// until the feature-based structure (core, shared, features) is in place.
-const legacySharedFolders = ["_shared", "utils"];
-const sharedFolders = ["shared", ...legacySharedFolders];
-const featureRoots = [
-  { name: "login", dir: "login" },
-  ...listFolders("panel").map((name) => ({ name, dir: `panel/${name}` })),
-  ...listFolders("features").map((name) => ({ name, dir: `features/${name}` })),
-];
+// core; core depends on none of them. A feature never imports another feature.
+const sharedFolders = ["shared"];
+const featureRoots = listFolders("features").map((name) => ({ name, dir: `features/${name}` }));
 const featureNames = featureRoots.map((feature) => feature.name);
 
 const restrictImportsOf = (folders, message) => ({
   rules: {
     "no-restricted-imports": [
       "error",
-      { patterns: [{ group: [...new Set(folders)].map((folder) => `**/${folder}/**`), message }] },
+      { patterns: [{ group: folders.map((folder) => `**/${folder}/**`), message }] },
     ],
   },
 });
@@ -74,13 +68,6 @@ const boundaryRules = [
     ...restrictImportsOf(
       ["data", "features", ...featureNames],
       "shared must not import from data or features.",
-    ),
-  },
-  {
-    files: legacySharedFolders.map((folder) => `src/app/${folder}/**/*.ts`),
-    ...restrictImportsOf(
-      ["features", ...featureNames],
-      "shared must not import from features.",
     ),
   },
   {
