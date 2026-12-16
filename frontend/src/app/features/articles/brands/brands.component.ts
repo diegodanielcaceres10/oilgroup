@@ -1,11 +1,11 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { BrandService } from '../../../_shared/service/brand.service';
+import { BrandService } from '../data/brand.service';
 import { NavService } from '../../../shared/services/nav.service';
 import { HeaderService } from '../../../shared/services/header.service';
 import { LoadService } from '../../../shared/services/load.service';
 import { Location } from '@angular/common';
-import { Brand, BrandUpdate } from '../../../_shared/models/brand.model';
+import { Brand, BrandUpdate } from '../models/brand.model';
 import { Dialog, DialogForm, DialogResult } from '../../../shared/models/dialog.model';
 import { Filter } from '../../../shared/models/filter.model';
 import { DialogModalComponent } from '../../../shared/ui/dialog-modal/dialog-modal.component';

@@ -1,6 +1,6 @@
 import { Service, inject } from '@angular/core';
-import { ApiService } from '../../core/api/api.service';
-import { ApiFilter, ApiResponse } from '../../core/api/api.model';
+import { ApiService } from '../../../core/api/api.service';
+import { ApiFilter, ApiResponse } from '../../../core/api/api.model';
 import { Category, CategoryUpdate } from '../models/category.model';
 
 import { lastValueFrom } from 'rxjs';
