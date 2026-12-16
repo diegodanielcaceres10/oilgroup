@@ -1,6 +1,6 @@
 import { Service, Output, EventEmitter, inject } from '@angular/core';
-import { ApiService } from '../../core/api/api.service';
-import { ApiFilter, ApiResponse } from '../../core/api/api.model';
+import { ApiService } from '../../../core/api/api.service';
+import { ApiFilter, ApiResponse } from '../../../core/api/api.model';
 import { ReportActivity, ReportPayment } from '../models/report.model';
 
 import { lastValueFrom } from 'rxjs';

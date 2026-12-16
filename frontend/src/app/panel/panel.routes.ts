@@ -8,7 +8,7 @@ export const panelRoutes: Routes = [
     {
         path: "", component: PanelComponent, children: [
             {
-                path: "", loadComponent: () => import("./home/home.component").then(m => m.HomeComponent),
+                path: "", loadComponent: () => import("../features/home/home.component").then(m => m.HomeComponent),
             },
             {
                 path: "articulos", canActivate: [LicenseAuthGuard], loadChildren: () => import("./articles/articles.routes").then(m => m.articlesRoutes),
@@ -26,10 +26,10 @@ export const panelRoutes: Routes = [
                 path: "licencia", loadChildren: () => import("../features/license/license.routes").then(m => m.licenseRoutes),
             },
             {
-                path: "reporte/pagos/:page", canActivate: [LicenseAuthGuard, SuperAdminAuthGuard], loadComponent: () => import("./home/report.component").then(m => m.ReportComponent),
+                path: "reporte/pagos/:page", canActivate: [LicenseAuthGuard, SuperAdminAuthGuard], loadComponent: () => import("../features/home/report.component").then(m => m.ReportComponent),
             },
             {
-                path: "reporte/actividades/:page", canActivate: [LicenseAuthGuard, SuperAdminAuthGuard], loadComponent: () => import("./home/report.component").then(m => m.ReportComponent),
+                path: "reporte/actividades/:page", canActivate: [LicenseAuthGuard, SuperAdminAuthGuard], loadComponent: () => import("../features/home/report.component").then(m => m.ReportComponent),
             },
         ],
     },

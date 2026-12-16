@@ -1,6 +1,6 @@
 import { Component, OnInit, ChangeDetectionStrategy, OnDestroy } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { ReportService } from '../../_shared/service/report.service';
+import { ReportService } from './data/report.service';
 import { NavService } from '../../shared/services/nav.service';
 import { HeaderService } from '../../shared/services/header.service';
 import { LoadService } from '../../shared/services/load.service';
