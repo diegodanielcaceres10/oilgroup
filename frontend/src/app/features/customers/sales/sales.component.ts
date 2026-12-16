@@ -1,14 +1,14 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/auth/auth.service';
-import { SaleService } from '../../../_shared/service/sale.service';
+import { SaleService } from '../data/sale.service';
 import { NavService } from '../../../shared/services/nav.service';
 import { HeaderService } from '../../../shared/services/header.service';
 import { LoadService } from '../../../shared/services/load.service';
 import { Location, CurrencyPipe, DatePipe, NgClass } from '@angular/common';
 
 import { Session } from '../../../core/auth/session.model';
-import { SaleFilter, SaleRow } from '../../../_shared/models/sale.model';
+import { SaleFilter, SaleRow } from '../models/sale.model';
 @Component({
     selector: 'app-sales',
     templateUrl: './sales.component.html',

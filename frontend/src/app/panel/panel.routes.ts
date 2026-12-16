@@ -14,7 +14,7 @@ export const panelRoutes: Routes = [
                 path: "articulos", canActivate: [LicenseAuthGuard], loadChildren: () => import("../features/articles/articles.routes").then(m => m.articlesRoutes),
             },
             {
-                path: "clientes", canActivate: [LicenseAuthGuard], loadChildren: () => import("./customers/customers.routes").then(m => m.customersRoutes),
+                path: "clientes", canActivate: [LicenseAuthGuard], loadChildren: () => import("../features/customers/customers.routes").then(m => m.customersRoutes),
             },
             {
                 path: "proveedores", canActivate: [LicenseAuthGuard], loadChildren: () => import("../features/providers/providers.routes").then(m => m.providersRoutes),

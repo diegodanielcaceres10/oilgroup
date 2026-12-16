@@ -1,8 +1,8 @@
 import { Component, OnInit, ChangeDetectionStrategy, OnDestroy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../../core/auth/auth.service';
-import { SaleService } from '../../../_shared/service/sale.service';
-import { CustomerService } from '../../../_shared/service/customer.service';
+import { SaleService } from '../data/sale.service';
+import { CustomerService } from '../data/customer.service';
 import { ArticleService } from '../../../data/article/article.service';
 import { NavService } from '../../../shared/services/nav.service';
 import { HeaderService } from '../../../shared/services/header.service';
@@ -12,9 +12,9 @@ import { Subscription } from 'rxjs';
 
 import { Session } from '../../../core/auth/session.model';
 import { PriceListRow } from '../../../data/article/article.model';
-import { Customer, CustomerRow } from '../../../_shared/models/customer.model';
+import { Customer, CustomerRow } from '../models/customer.model';
 import { DialogForm } from '../../../shared/models/dialog.model';
-import { SaleDraft } from '../../../_shared/models/sale.model';
+import { SaleDraft } from '../models/sale.model';
 import { DialogModalComponent } from '../../../shared/ui/dialog-modal/dialog-modal.component';
 import { FormComponent } from '../../../shared/ui/form/form.component';
 @Component({

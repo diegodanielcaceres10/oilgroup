@@ -1,15 +1,15 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../../core/auth/auth.service';
-import { CustomerPaymentService } from '../../../_shared/service/customer-payment.service';
-import { CustomerService } from '../../../_shared/service/customer.service';
+import { CustomerPaymentService } from '../data/customer-payment.service';
+import { CustomerService } from '../data/customer.service';
 import { NavService } from '../../../shared/services/nav.service';
 import { HeaderService } from '../../../shared/services/header.service';
 import { LoadService } from '../../../shared/services/load.service';
 import { Location, CurrencyPipe, DatePipe } from '@angular/common';
 
 import { Dialog, DialogForm, DialogResult } from '../../../shared/models/dialog.model';
-import { CustomerRow } from '../../../_shared/models/customer.model';
+import { CustomerRow } from '../models/customer.model';
 import { Session } from '../../../core/auth/session.model';
 import { DialogModalComponent } from '../../../shared/ui/dialog-modal/dialog-modal.component';
 import { FormComponent } from '../../../shared/ui/form/form.component';
