@@ -1,6 +1,6 @@
 export const environment = {
   production: true,
   name: "",
-  apiUrl: "http://oilgroup.com.ar/api/",
+  apiUrl: "https://oilgroup.com.ar/api/",
   priceCoefficientValidate: 24,
 };
