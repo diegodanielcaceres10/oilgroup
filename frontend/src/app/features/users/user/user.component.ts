@@ -7,6 +7,7 @@ import { UserService } from '../../../data/user/user.service';
 import { NavService } from '../../../shared/services/nav.service';
 import { HeaderService } from '../../../shared/services/header.service';
 import { LoadService } from '../../../shared/services/load.service';
+import { PdfViewerService } from '../../../shared/services/pdf-viewer.service';
 
 import { Subscription } from 'rxjs';
 import { Dialog, DialogForm, DialogResult } from '../../../shared/models/dialog.model';
@@ -41,6 +42,7 @@ export class UserComponent implements OnInit, OnDestroy {
         private NavService: NavService,
         private HeaderService: HeaderService,
         private LoadService: LoadService,
+        private PdfViewerService: PdfViewerService,
         private Location: Location,
     ) { }
 
@@ -412,9 +414,7 @@ export class UserComponent implements OnInit, OnDestroy {
             this.suscription = this.UserService.progress.subscribe({
                 next: (data: any) => {
                     if (data.body && data.status) {
-                        const blob = new Blob([data.body], { type: 'application/pdf' });
-                        const objectUrl = URL.createObjectURL(blob);
-                        window.open(objectUrl, '_blank');
+                        this.PdfViewerService.openPdf(data.body);
                         this.dialogs = []
                         this.suscription.unsubscribe();
                     } else if (data.error) {
@@ -445,9 +445,7 @@ export class UserComponent implements OnInit, OnDestroy {
             this.suscription = this.UserService.progress.subscribe({
                 next: (data: any) => {
                     if (data.body && data.status) {
-                        const blob = new Blob([data.body], { type: 'application/pdf' });
-                        const objectUrl = URL.createObjectURL(blob);
-                        window.open(objectUrl, '_blank');
+                        this.PdfViewerService.openPdf(data.body);
                         this.dialogs = []
                         this.suscription.unsubscribe();
                     } else if (data.error) {

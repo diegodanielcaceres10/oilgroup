@@ -5,6 +5,7 @@ import { ArticleService } from '../../../data/article/article.service';
 import { NavService } from '../../../shared/services/nav.service';
 import { HeaderService } from '../../../shared/services/header.service';
 import { LoadService } from '../../../shared/services/load.service';
+import { PdfViewerService } from '../../../shared/services/pdf-viewer.service';
 import { Location, CurrencyPipe } from '@angular/common';
 import { HttpEventType } from '@angular/common/http';
 
@@ -42,6 +43,7 @@ export class PricesComponent implements OnInit, OnDestroy {
         private NavService: NavService,
         private HeaderService: HeaderService,
         private LoadService: LoadService,
+        private PdfViewerService: PdfViewerService,
         private Location: Location,
     ) { }
 
@@ -376,9 +378,7 @@ export class PricesComponent implements OnInit, OnDestroy {
             this.suscription = this.ArticleService.progressPrices.subscribe({
                 next: (data: any) => {
                     if (data.body && data.status == 200 && data.type == HttpEventType.Response) {
-                        const blob = new Blob([data.body], { type: 'application/pdf' });
-                        const objectUrl = URL.createObjectURL(blob);
-                        window.open(objectUrl, '_blank');
+                        this.PdfViewerService.openPdf(data.body);
                         this.suscription.unsubscribe();
                         this.dialogs = []
                     } else if (data.error) {
