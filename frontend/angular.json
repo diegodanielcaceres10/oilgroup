@@ -97,7 +97,10 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "options": {
-            "buildTarget": "oilgroup-app:build"
+            "buildTarget": "oilgroup-app:build",
+            "headers": {
+              "Content-Security-Policy-Report-Only": "default-src 'self'; script-src 'self' 'sha256-LMY6wYoFV9I4wWzxaq1N/dTpl4iurQktw706UCHK3vM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' http://localhost:6006; object-src 'self' blob:; base-uri 'self'; form-action 'self'"
+            }
           },
           "configurations": {
             "production": {
