@@ -5,8 +5,7 @@ import { NavService } from '../../shared/services/nav.service';
 import { HeaderService } from '../../shared/services/header.service';
 import { LoadService } from '../../shared/services/load.service';
 import { PdfViewerService } from '../../shared/services/pdf-viewer.service';
-import { Location, CurrencyPipe, DatePipe, NgClass } from '@angular/common';
-import moment from 'moment';
+import { Location, CurrencyPipe, DatePipe, NgClass, formatDate } from '@angular/common';
 import { HttpEventType } from '@angular/common/http';
 
 import { Subscription } from 'rxjs';
@@ -59,14 +58,15 @@ export class ReportComponent implements OnInit, OnDestroy {
                     name: "from",
                     type: "date",
                     label: "Desde",
-                    value: params["desde"] || moment().format("YYYY-MM-01"),
+                    // Numeric patterns do not depend on the locale, so the built-in 'en-US' data is enough.
+                    value: params["desde"] || formatDate(new Date(), "yyyy-MM-'01'", "en-US"),
                     required: true,
                 },
                 {
                     name: "to",
                     type: "date",
                     label: "Hasta",
-                    value: params["hasta"] || moment().format("YYYY-MM-DD"),
+                    value: params["hasta"] || formatDate(new Date(), "yyyy-MM-dd", "en-US"),
                     required: true,
                 },
                 {

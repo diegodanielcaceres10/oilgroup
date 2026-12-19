@@ -1,8 +1,8 @@
+import { formatDate } from '@angular/common';
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { AuthService } from '../../../core/auth/auth.service';
 import { HeaderService } from 'src/app/shared/services/header.service';
 import { trigger, style, animate, transition } from '@angular/animations';
-import moment from 'moment';
 
 import { Alert } from '../../models/alert.model';
 import { Session } from '../../../core/auth/session.model';
@@ -37,7 +37,8 @@ export class HeaderComponent implements OnInit {
         try {
             this.HeaderService.showSuccessAlert.subscribe(data => {
                 this.alerts.push({
-                    time: moment().format("HH:mm"),
+                    // Numeric patterns do not depend on the locale, so the built-in 'en-US' data is enough.
+                    time: formatDate(new Date(), "HH:mm", "en-US"),
                     type: "success",
                     text: data,
                 });

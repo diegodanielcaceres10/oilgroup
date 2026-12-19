@@ -7,12 +7,13 @@ import { HeaderService } from '../../../shared/services/header.service';
 import { LoadService } from '../../../shared/services/load.service';
 import { Location, CurrencyPipe, DatePipe } from '@angular/common';
 import { environment } from 'src/environments/environment';
-import moment from 'moment';
 
 import { Session } from '../../../core/auth/session.model';
 import { Dialog, DialogResult } from '../../../shared/models/dialog.model';
 import { LicenseListRow, LicenseRow, LicenseUpload } from '../models/license.model';
 import { DialogModalComponent } from '../../../shared/ui/dialog-modal/dialog-modal.component';
+const HOUR_MS = 60 * 60 * 1000;
+
 @Component({
     selector: 'app-list',
     templateUrl: './list.component.html',
@@ -70,14 +71,14 @@ export class ListComponent implements OnInit {
                     const current = this.licensesFiltered && this.licensesFiltered.find((i) => i.current);
                     if (current) {
                         if (current.coefficient_validate) {
-                            const validatetime = current.coefficient_validate && moment(current.coefficient_validate).format("YYYY-MM-DD, HH:mm:ss");
-                            if (validatetime < moment().format("YYYY-MM-DD, HH:mm:ss")) {
+                            const validateAt = new Date(current.coefficient_validate).getTime();
+                            if (validateAt < Date.now()) {
                                 current.coefficient = undefined;
                                 current.coefficient_date = undefined;
                                 current.coefficient_validate = undefined;
                                 this.removePrice(current, (1000 * 60));
                             } else {
-                                const timeout = moment(validatetime).diff(moment());
+                                const timeout = validateAt - Date.now();
                                 this.removePrice(current, timeout + (1000 * 60));
                             }
                         }
@@ -222,8 +223,8 @@ export class ListComponent implements OnInit {
             data.loading = true;
             this.LicenseService.getDollar().then((res) => {
                 data.coefficient = res;
-                data.coefficient_date = moment().toISOString();
-                data.coefficient_validate = moment().add(this.priceCoefficientValidate, "hours").toISOString();
+                data.coefficient_date = new Date().toISOString();
+                data.coefficient_validate = new Date(Date.now() + this.priceCoefficientValidate * HOUR_MS).toISOString();
                 data.calc = true;
                 data.loading = false;
                 setTimeout(() => {
@@ -255,8 +256,7 @@ export class ListComponent implements OnInit {
                         this.HeaderService.showSuccess("Cotización reservada con exito. Deberá adjuntar el comprobante durante las proximas " + this.priceCoefficientValidate + " horas");
                         this.dialogs.pop();
                         data.calc = false;
-                        const validatetime = moment(data.coefficient_validate).format("YYYY-MM-DD, HH:mm:ss");
-                        const timeout = moment(validatetime).diff(moment());
+                        const timeout = new Date(coefficient_validate).getTime() - Date.now();
                         this.removePrice(data, timeout + (1000 * 60));
                     }, 100);
                 } else {

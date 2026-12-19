@@ -4,8 +4,7 @@ import { LicenseService } from '../data/license.service';
 import { NavService } from '../../../shared/services/nav.service';
 import { HeaderService } from '../../../shared/services/header.service';
 import { LoadService } from '../../../shared/services/load.service';
-import { Location, CurrencyPipe, DatePipe, NgClass } from '@angular/common';
-import moment from 'moment';
+import { Location, CurrencyPipe, DatePipe, NgClass, formatDate } from '@angular/common';
 
 import { Dialog, DialogResult } from '../../../shared/models/dialog.model';
 import { LicensePayment } from '../models/license.model';
@@ -135,7 +134,8 @@ export class PaymentsComponent implements OnInit {
                                     name: "date",
                                     type: "date",
                                     label: "Fecha de pago",
-                                    max: moment().format("YYYY-MM-DD"),
+                                    // Numeric patterns do not depend on the locale, so the built-in 'en-US' data is enough.
+                                    max: formatDate(new Date(), "yyyy-MM-dd", "en-US"),
                                     required: true,
                                 },
                                 {
