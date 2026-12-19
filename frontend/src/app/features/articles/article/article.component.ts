@@ -7,15 +7,10 @@ import { CategoryService } from '../data/category.service';
 import { NavService } from '../../../shared/services/nav.service';
 import { HeaderService } from '../../../shared/services/header.service';
 import { LoadService } from '../../../shared/services/load.service';
+import { AmChartsService } from '../../../shared/services/amcharts.service';
 import { PdfViewerService } from '../../../shared/services/pdf-viewer.service';
 import { Location, CurrencyPipe, DatePipe, NgClass } from '@angular/common';
 import { HttpEventType } from '@angular/common/http';
-
-/* AM Charts */
-import * as am4core from "@amcharts/amcharts4/core";
-import * as am4charts from "@amcharts/amcharts4/charts";
-import am4themes_animated from "@amcharts/amcharts4/themes/animated";
-import am4themes_dataviz from "@amcharts/amcharts4/themes/dataviz";
 
 import { Subscription } from 'rxjs';
 import { Dialog, DialogForm, DialogResult } from '../../../shared/models/dialog.model';
@@ -61,6 +56,7 @@ export class ArticleComponent implements OnInit, OnDestroy {
         private NavService: NavService,
         private HeaderService: HeaderService,
         private LoadService: LoadService,
+        private AmChartsService: AmChartsService,
         private PdfViewerService: PdfViewerService,
         private Location: Location,
     ) { }
@@ -275,10 +271,11 @@ export class ArticleComponent implements OnInit, OnDestroy {
         }
     }
 
-    profitabilityChart(data: ArticleProfitability[]) {
+    async profitabilityChart(data: ArticleProfitability[]) {
         try {
-            am4core.useTheme(am4themes_dataviz);
-            am4core.useTheme(am4themes_animated);
+            const { core: am4core, charts: am4charts } = await this.AmChartsService.load();
+            // The view may be gone while the library downloads.
+            if (!document.getElementById("profitability-chart")) return;
 
             // Create chart instance
             const chart = am4core.create("profitability-chart", am4charts.XYChart);

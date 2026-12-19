@@ -5,12 +5,7 @@ import { MetricService } from './data/metric.service';
 import { NavService } from '../../shared/services/nav.service';
 import { HeaderService } from '../../shared/services/header.service';
 import { LoadService } from '../../shared/services/load.service';
-
-/* AM Charts */
-import * as am4core from "@amcharts/amcharts4/core";
-import * as am4charts from "@amcharts/amcharts4/charts";
-import am4themes_animated from "@amcharts/amcharts4/themes/animated";
-import am4themes_dataviz from "@amcharts/amcharts4/themes/dataviz";
+import { AmChartsService } from '../../shared/services/amcharts.service';
 
 import { Metric, MetricExtend, MetricTotal, MetricTypeTotal } from './models/metric.model';
 import { Session } from '../../core/auth/session.model';
@@ -32,6 +27,7 @@ export class HomeComponent implements OnInit {
         private NavService: NavService,
         private HeaderService: HeaderService,
         private LoadService: LoadService,
+        private AmChartsService: AmChartsService,
     ) { }
 
     ngOnInit(): void {
@@ -101,10 +97,11 @@ export class HomeComponent implements OnInit {
         }
     }
 
-    pieChart(data: MetricTypeTotal[], id: string) {
+    async pieChart(data: MetricTypeTotal[], id: string) {
         try {
-            am4core.useTheme(am4themes_dataviz);
-            am4core.useTheme(am4themes_animated);
+            const { core: am4core, charts: am4charts } = await this.AmChartsService.load();
+            // The view may be gone while the library downloads.
+            if (!document.getElementById(id)) return;
 
             // Create chart instance
             const chart = am4core.create(id, am4charts.PieChart);
@@ -127,17 +124,17 @@ export class HomeComponent implements OnInit {
             pieSeries.labels.template.disabled = true;
             chart.legend = new am4charts.Legend();
 
-
         } catch (e) {
             console.error("Error", e)
             this.LoadService.change(false)
         }
     }
 
-    lineChart(data: MetricTotal[], id: string) {
+    async lineChart(data: MetricTotal[], id: string) {
         try {
-            am4core.useTheme(am4themes_dataviz);
-            am4core.useTheme(am4themes_animated);
+            const { core: am4core, charts: am4charts } = await this.AmChartsService.load();
+            // The view may be gone while the library downloads.
+            if (!document.getElementById(id)) return;
 
             // Create chart instance
             const chart = am4core.create(id, am4charts.XYChart);
