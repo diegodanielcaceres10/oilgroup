@@ -73,7 +73,7 @@
     }
     <div class="header__alert">
       @if (alert.text) {
-        <div [@alert] class="header__box header__box-{{ alert.type }} scrollbar-custom">
+        <div animate.enter="header__box-enter" animate.leave="header__box-leave" class="header__box header__box-{{ alert.type }} scrollbar-custom">
           @if (alert.type == 'error') {
             <i class="fas fa-times-circle"></i>
           }

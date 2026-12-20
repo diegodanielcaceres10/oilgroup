@@ -101,5 +101,20 @@
             border-radius: .5rem;
             padding: 2rem;
         }
+
+        &-enter {
+            animation: slide-in-right .5s ease;
+        }
+
+        &-leave {
+            animation: slide-out-right .5s ease forwards;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            &-enter,
+            &-leave {
+                animation-duration: .01ms;
+            }
+        }
     }
 }

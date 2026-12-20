@@ -2,23 +2,12 @@ import { formatDate } from '@angular/common';
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { AuthService } from '../../../core/auth/auth.service';
 import { HeaderService } from 'src/app/shared/services/header.service';
-import { trigger, style, animate, transition } from '@angular/animations';
 
 import { Alert } from '../../models/alert.model';
 import { Session } from '../../../core/auth/session.model';
 @Component({
     selector: 'app-header',
     templateUrl: './header.component.html',
-    animations: [
-        trigger('alert', [
-            transition(':enter', [
-                style({ transform: "translateX(100%)" }), animate('.5s ease', style({ transform: "none" }))
-            ]),
-            transition(':leave', [
-                style({ transform: "none" }), animate('.5s ease', style({ transform: "translateX(100%)" }))
-            ])
-        ]),
-    ],
     changeDetection: ChangeDetectionStrategy.Eager
 })
 export class HeaderComponent implements OnInit {

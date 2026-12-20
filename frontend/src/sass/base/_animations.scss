@@ -1,4 +1,14 @@
 
+@keyframes slide-in-right {
+    from { transform: translateX(100%); }
+    to { transform: none; }
+}
+
+@keyframes slide-out-right {
+    from { transform: none; }
+    to { transform: translateX(100%); }
+}
+
 @keyframes rotate{
     to{ transform: rotate(360deg); }
 }
