@@ -60,7 +60,7 @@
                   }
                   @for (option of field.optionsView; track option) {
                     <li (click)="selectOption(field, option);selectedInput = ''" class="form__option form__option-valid">
-                      <span>{{ getValueProperty(option, field.nameLabel) }}</span>
+                      <span>{{ option | valueProperty: field.nameLabel }}</span>
                     </li>
                   }
                 </ul>
@@ -73,7 +73,7 @@
                   @for (option of field.optionsView; track option) {
                     <li (click)="selectOption(field, option);selectedInput = ''" class="form__option form__option-valid">
                       @for (name of field.namesLabel; track name) {
-                        <span>{{ getValueProperty(option, name) }} </span>
+                        <span>{{ option | valueProperty: name }} </span>
                       }
                     </li>
                   }
@@ -120,11 +120,11 @@
           @if (field.type == 'file') {
             <input #fileInput (change)="drawFile(fileInput.files, field)" title="" type="file">
           }
-          @if (field.type == 'file' && !fileName(field.value)) {
+          @if (field.type == 'file' && !(field.value | fileName)) {
             <span>Seleccionar...</span>
           }
-          @if (field.type == 'file' && fileName(field.value)) {
-            <span>{{ fileName(field.value) }}</span>
+          @if (field.type == 'file' && (field.value | fileName)) {
+            <span>{{ field.value | fileName }}</span>
           }
           <!-- radio input -->
           @if (field.type == 'radio') {

@@ -2,12 +2,14 @@ import { Component, OnInit, Input, Output, EventEmitter, ChangeDetectionStrategy
 import { NgClass } from '@angular/common';
 import { ReactiveFormsModule, Validators, UntypedFormGroup, UntypedFormControl, ValidatorFn } from '@angular/forms';
 import { DialogForm, FormField, FormSubmit } from '../../models/dialog.model';
+import { FileNamePipe } from './file-name.pipe';
+import { ValuePropertyPipe, getValueProperty } from './value-property.pipe';
 
 @Component({
     selector: 'app-form',
     templateUrl: './form.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [ReactiveFormsModule, NgClass]
+    imports: [ReactiveFormsModule, NgClass, ValuePropertyPipe, FileNamePipe]
 })
 export class FormComponent implements OnInit {
 
@@ -28,17 +30,17 @@ export class FormComponent implements OnInit {
                     if (field.required) validators.push(Validators.required)
                     if (field.max) validators.push(Validators.max(field.max as number))
                     if (field.type == "select" && field.id) {
-                        this.FormGroup.addControl(field.id, new UntypedFormControl(this.getValueProperty(field.value, field.nameValue) || "", validators))
+                        this.FormGroup.addControl(field.id, new UntypedFormControl(getValueProperty(field.value, field.nameValue) || "", validators))
                         if (field.nameLabel) {
                             this.FormGroup.addControl(field.name, new UntypedFormControl({
-                                value: this.getValueProperty(field.value, field.nameLabel) || "",
+                                value: getValueProperty(field.value, field.nameLabel) || "",
                                 disabled: field.disabled,
                             }, validators))
                         } else if (field.namesLabel && field.namesLabel.length > 0) {
                             let values = ""
                             if (field.value) {
                                 for (const name of field.namesLabel) {
-                                    values += this.getValueProperty(field.value, name) + " "
+                                    values += getValueProperty(field.value, name) + " "
                                 }
                             }
                             this.FormGroup.addControl(field.name, new UntypedFormControl({
@@ -147,14 +149,14 @@ export class FormComponent implements OnInit {
 
     selectOption(field: FormField, value: unknown) {
         if (field.type == "select" && field.id && field.nameLabel) {
-            this.FormGroup.controls[field.id].setValue(this.getValueProperty(value, field.nameValue))
-            this.FormGroup.controls[field.name].setValue(this.getValueProperty(value, field.nameLabel))
+            this.FormGroup.controls[field.id].setValue(getValueProperty(value, field.nameValue))
+            this.FormGroup.controls[field.name].setValue(getValueProperty(value, field.nameLabel))
         } else if (field.type == "select" && field.id && field.namesLabel && field.namesLabel.length > 0) {
             let values = ""
             for (const name of field.namesLabel) {
-                values += this.getValueProperty(value, name) + " "
+                values += getValueProperty(value, name) + " "
             }
-            this.FormGroup.controls[field.id].setValue(this.getValueProperty(value, field.nameValue))
+            this.FormGroup.controls[field.id].setValue(getValueProperty(value, field.nameValue))
             this.FormGroup.controls[field.name].setValue(values)
         } else if (field.type != "select" || !field.id) {
             this.FormGroup.controls[field.name].setValue(value)
@@ -209,15 +211,5 @@ export class FormComponent implements OnInit {
         } else {
             this.submitData.emit(false)
         }
-    }
-
-    getValueProperty(value: unknown, name: string | undefined): unknown {
-        if (!value || typeof value != "object" || !name) return undefined
-        return (value as Record<string, unknown>)[name]
-    }
-
-    fileName(value: unknown): string | undefined {
-        const name = this.getValueProperty(value, "name")
-        return typeof name == "string" ? name : undefined
     }
 }
