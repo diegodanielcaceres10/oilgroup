@@ -1,10 +1,10 @@
 <div class="login">
   <app-load></app-load>
   <div [ngClass]="{ 'login__box-hide' : loading }" class="login__box">
-    <img (load)="load()" class="login__back" src="./assets/img/back.avif" alt="Backgroud image">
+    <img (load)="load()" class="login__back" src="./assets/img/back.avif" alt="Backgroud image" width="1920" height="1280" fetchpriority="high">
     <div class="login__form">
       <div class="login__logo">
-        <img src="./assets/img/logo.png" alt="logo">
+        <img src="./assets/img/logo.png" alt="logo" width="232" height="60">
       </div>
       @if (form && form.buttons) {
         <app-form [form]="form" [saving]="saving" (submitData)="login($event)"></app-form>

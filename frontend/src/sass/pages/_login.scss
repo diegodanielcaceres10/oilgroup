@@ -45,6 +45,7 @@
     }
 
     &__back {
+        height: auto;
         left: 0;
         min-height: 100%;
         object-fit: cover;
@@ -85,6 +86,7 @@
         width: 100%;
 
         & img {
+            height: auto;
             width: 50%;
         }
     }
