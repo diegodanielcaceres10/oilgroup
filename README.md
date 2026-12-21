@@ -37,3 +37,26 @@ El hash autoriza el único script en línea que Angular agrega al `index.html` p
 ```bash
 node -e "const s=require('fs').readFileSync('index.html','utf8').split('<script>')[1].split('</script>')[0];console.log('sha256-'+require('crypto').createHash('sha256').update(s).digest('base64'))"
 ```
+
+## Caché de recursos
+
+El build de producción (`npm run build-prd`) agrega un hash de contenido al nombre de todos los archivos `.js`, `.css` y de `media/` (por ejemplo `main-UAEZHTSY.js`), así que un archivo con ese nombre nunca cambia. `index.html`, `favicon.ico` y `assets/` conservan su nombre original.
+
+El servidor que sirve la app (no está en este repositorio) debe enviar estas cabeceras `Cache-Control`:
+
+| Archivos | Cabecera | Por qué |
+|---|---|---|
+| `*.js`, `*.css` y `media/*` | `public, max-age=31536000, immutable` | El nombre cambia cuando cambia el contenido |
+| `index.html` (incluidas las rutas que lo devuelven como respaldo de la SPA) | `no-cache` | Debe revalidarse siempre para apuntar a los archivos nuevos |
+| `assets/*` y `favicon.ico` | `public, max-age=86400` | El nombre no cambia: al reemplazar una imagen, usá un nombre nuevo o esperá hasta un día |
+
+Ejemplo para nginx:
+
+```nginx
+location = /index.html { add_header Cache-Control "no-cache"; }
+location ~* \.(js|css)$ { add_header Cache-Control "public, max-age=31536000, immutable"; }
+location /media/ { add_header Cache-Control "public, max-age=31536000, immutable"; }
+location /assets/ { add_header Cache-Control "public, max-age=86400"; }
+```
+
+Para comprobarlo (PowerShell): `curl.exe -I https://<dominio>/<archivo>` y revisá la cabecera `Cache-Control` de la respuesta.
